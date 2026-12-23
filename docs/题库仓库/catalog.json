@@ -12,10 +12,10 @@
     {
       "id": "english3",
       "title": "理工英语 3",
-      "version": 3,
-      "path": "banks/english3-v3.json",
+      "version": 4,
+      "path": "banks/english3-v4.json",
       "count": 215,
-      "sha256": "fd7393c4a036ea2a46ab42be7c95fb506c33f758652f634f39328432f82f3520"
+      "sha256": "cda696cf1139154752f3fed27e741eb615e309c7175aa9ed4412c715a6df497b"
     }
   ]
 }

@@ -390,13 +390,16 @@ private struct Definitions: View {
 private final class WordSpeaker: NSObject, AVSpeechSynthesizerDelegate {
     private let synthesizer = AVSpeechSynthesizer()
     private let session = AVAudioSession.sharedInstance()
+    private let voice = AVSpeechSynthesisVoice.speechVoices()
+        .filter { $0.language == "en-US" && $0.quality != .default }
+        .max { $0.quality.rawValue < $1.quality.rawValue } ?? AVSpeechSynthesisVoice(language: "en-US")
     private var current: ObjectIdentifier?
     private var requestedIndex = 0
     private(set) var playing: Int?
     var failed = false
 
     func pronounce(_ word: String, ipa: String?, index: Int) {
-        guard let voice = AVSpeechSynthesisVoice(language: "en-US") else {
+        guard let voice else {
             failed = true
             return
         }
@@ -407,21 +410,21 @@ private final class WordSpeaker: NSObject, AVSpeechSynthesizerDelegate {
             failed = true
             return
         }
-        let text = NSMutableAttributedString(string: word)
-        if let ipa {
-            // 系统美式英语语音会把长音符当成额外的元音，显示时仍保留完整音标。
-            let pronunciation = ipa.replacingOccurrences(of: "ː", with: "")
-            text.addAttribute(NSAttributedString.Key(AVSpeechSynthesisIPANotationAttribute),
-                              value: pronunciation, range: NSRange(location: 0, length: text.length))
+        let utterance: AVSpeechUtterance
+        if let hint = speechHint(for: word, ipa: ipa) {
+            let text = NSAttributedString(string: word, attributes: [
+                NSAttributedString.Key(AVSpeechSynthesisIPANotationAttribute): hint
+            ])
+            utterance = AVSpeechUtterance(attributedString: text)
+        } else {
+            utterance = AVSpeechUtterance(string: word)
         }
-        let utterance = AVSpeechUtterance(attributedString: text)
         utterance.voice = voice
-        utterance.rate = 0.47
         current = ObjectIdentifier(utterance)
         requestedIndex = index
         playing = nil
         synthesizer.delegate = self
-        synthesizer.stopSpeaking(at: .immediate)
+        if synthesizer.isSpeaking { synthesizer.stopSpeaking(at: .immediate) }
         synthesizer.speak(utterance)
     }
 

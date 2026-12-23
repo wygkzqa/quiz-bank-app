@@ -112,6 +112,16 @@ func pronunciation(of word: Substring, phonetics: [String: String]) -> String? {
     return phonetics[String(word)] ?? phonetics[key]
 }
 
+// 普通词由语音系统整词朗读。只对需要消歧的单音节词指定读音。
+func speechHint(for word: String, ipa: String?) -> String? {
+    switch word.lowercased() {
+    case "read", "use", "used", "close", "live", "lives":
+        return ipa?.replacingOccurrences(of: "ː", with: "")
+    default:
+        return nil
+    }
+}
+
 struct Question: Identifiable, Codable {
     enum Kind: String, Codable { case choice, judge, selfCheck }
     struct Option: Identifiable, Codable {

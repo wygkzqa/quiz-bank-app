@@ -30,6 +30,12 @@ struct StudyChecks {
                 precondition(pronunciation(of: sample[4], phonetics: bank.phonetics!) == "ɹɛd")
                 precondition(pronunciation(of: "I used to".split(separator: " ")[1], phonetics: bank.phonetics!) == "juːst")
                 precondition(pronunciation(of: "used paper".split(separator: " ")[0], phonetics: bank.phonetics!) == "juːzd")
+                for word in ["electronic", "investigation", "passage", "environment", "e-book"] {
+                    precondition(speechHint(for: word, ipa: bank.phonetics?[word]) == nil)
+                }
+                precondition(speechHint(for: "Read", ipa: "ɹiːd") == "ɹid")
+                precondition(speechHint(for: "read", ipa: "ɹɛd") == "ɹɛd")
+                precondition(speechHint(for: "used", ipa: nil) == nil)
                 let old = try JSONDecoder().decode(Bank.self, from: Data(contentsOf: base.appending(path: "banks/english3-v1.json")))
                 let topic = "词汇语法"
                 let questions = old.questions.filter { $0.topic == topic }

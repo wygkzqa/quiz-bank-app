@@ -4,7 +4,7 @@
 
 ## 修改一道题
 
-1. 复制 banks/english3-v3.json 为 banks/english3-v4.json，文件内的 version 改为 4。保留旧文件。
+1. 复制 banks/english3-v4.json 为 banks/english3-v5.json，文件内的 version 改为 5。保留旧文件。
 2. 编辑题目，不变更原有题目的 id。改正确答案、实质性修改题意时，将该题 revision 加 1。只改错别字或补解析无需增加 revision。
 3. 在仓库根目录执行 `python3 build_catalog.py`。脚本只依赖 Python 3 标准库，会选取各科最新版本，检查题目引用并生成 catalog.json。请用 LF 换行保存文件。
 4. 确认检查通过，将新文件和 catalog.json 一起提交到 main 分支。若要撤回内容，将正确的旧内容作为更高版本重新发布。
@@ -41,5 +41,7 @@
 - 脚本检查数据结构、关联关系、解析非空、英语译文、原文引用和词表覆盖，不能判定知识内容是否正确。
 
 ## 英语音标
+
+英语 v4 修正了 electronic、electronics 和 investigation 的次重音标记。题目、答案和 revision 保持不变。
 
 英语 v3 保留 v2 的题目、答案、版本号 revision 和中文释义，补充美式 IPA。离线音标基于卡内基梅隆大学的 [CMUdict](https://github.com/cmusphinx/cmudict) 转写，另补复合词、缩写和专有名词。完整版权与许可随 JSON 文件分发，见 phoneticsLicense 和 [原始许可](https://github.com/cmusphinx/cmudict/blob/master/LICENSE)。多音词一般采用一个常用读音，专名读法可能不同。更新时为每个新增词形提供读音，并运行发布脚本检查覆盖情况。
