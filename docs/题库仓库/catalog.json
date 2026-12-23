@@ -4,18 +4,18 @@
     {
       "id": "c",
       "title": "C 语言程序设计",
-      "version": 1,
-      "path": "banks/c-v1.json",
-      "count": 10,
-      "sha256": "49b767ff0f9da7258281d2fd8adf04286095d39fda8310ab8684601e1d80d77c"
+      "version": 2,
+      "path": "banks/c-v2.json",
+      "count": 214,
+      "sha256": "0bb7272ec9d3a076890d1884b57deac52c62e0f4df62463acdfc22af86b14706"
     },
     {
       "id": "english3",
       "title": "理工英语 3",
-      "version": 1,
-      "path": "banks/english3-v1.json",
+      "version": 2,
+      "path": "banks/english3-v2.json",
       "count": 215,
-      "sha256": "88f55e8b8fd713b577a5a20baba6b03eca802df0fcf43abd7d812c0dc934eb77"
+      "sha256": "4919c351c0d2cc38074bba47cd36c194637562a444e529ed1baea129d9761d1a"
     }
   ]
 }

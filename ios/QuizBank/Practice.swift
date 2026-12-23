@@ -4,9 +4,12 @@ struct PracticeView: View {
     @Environment(Study.self) private var study
     @Environment(Library.self) private var library
     @State private var revealed = false
+    @State private var lookingUpOptions = false
+    @State private var definition: Definition?
 
     var body: some View {
         if let round = study.round {
+            let bank = library.banks.first { $0.id == round.bank.id } ?? round.bank
             VStack(spacing: 0) {
                 if let q = round.current {
                     ProgressView(value: Double(round.index + 1), total: Double(round.questions.count))
@@ -14,11 +17,11 @@ struct PracticeView: View {
                         .animation(.easeOut(duration: 0.2), value: round.index)
                         .padding(.horizontal, 20).padding(.vertical, 12)
                     if let passage = round.bank.passages.first(where: { $0.id == q.passageId }) {
-                        PassageView(passage: passage)
+                        PassageView(passage: passage, glossary: bank.glossary)
                             .id(passage.id)
                             .padding(.horizontal, 20)
                     }
-                    questions(round, q)
+                    questions(round, q, bank)
                         .id(q.id)
                         .toolbar {
                             ToolbarItem(placement: .topBarTrailing) {
@@ -33,6 +36,7 @@ struct PracticeView: View {
                     if round.hasFeedback {
                         Button {
                             revealed = false
+                            lookingUpOptions = false
                             study.advance()
                         } label: {
                             HStack {
@@ -44,7 +48,7 @@ struct PracticeView: View {
                         Button { study.revealAnswer() } label: {
                             Label("查看答案", systemImage: "eye").primaryAction(true)
                         }
-                        .accessibilityHint("显示正确答案和已有解析，本题不计分")
+                        .accessibilityHint("显示正确答案和解析，本题不计分")
                         .padding(.horizontal, 20).padding(.vertical, 8)
                     }
                 } else {
@@ -61,10 +65,35 @@ struct PracticeView: View {
                 }
             }
             .pageStyle()
+            .environment(\.openURL, OpenURLAction { url in
+                guard url.scheme == "quizword", let word = url.pathComponents.last,
+                      let meaning = bank.glossary?[word.lowercased()] else { return .discarded }
+                definition = Definition(word: word, meaning: meaning)
+                return .handled
+            })
+            .sheet(item: $definition) { item in
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack {
+                        Label("单词释义", systemImage: "book").foregroundStyle(Color.brand).bold()
+                        Spacer()
+                        Button("完成") { definition = nil }.frame(minHeight: 44)
+                    }
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text(item.word).font(.title.bold())
+                            Text(item.meaning).font(.title3)
+                        }.frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+                .padding(20).foregroundStyle(Color.ink)
+                .presentationDetents([.height(220), .medium])
+                .presentationDragIndicator(.visible)
+            }
         }
     }
 
-    private func questions(_ round: Round, _ q: Question) -> some View {
+    private func questions(_ round: Round, _ q: Question, _ bank: Bank) -> some View {
+        let notes = bank.annotated(q)
         let selected = round.answers[q.id]
         let type = q.kind == .choice ? "单选题" : q.kind == .judge ? "判断题" : "翻译自评"
         return ScrollViewReader { proxy in
@@ -75,18 +104,30 @@ struct PracticeView: View {
                         Spacer()
                         Text("\(round.index + 1) / \(round.questions.count)").monospacedDigit().detail()
                     }
-                    Text(q.prompt).font(.body.bold()).lineSpacing(4)
+                    if bank.glossary != nil {
+                        HStack {
+                            Label("轻点英文查词", systemImage: "book").detail()
+                            Spacer()
+                            if q.kind == .choice && !round.hasFeedback {
+                                Button(lookingUpOptions ? "返回作答" : "选项查词") {
+                                    lookingUpOptions.toggle()
+                                }.font(.subheadline.bold()).foregroundStyle(Color.brand).frame(minHeight: 44)
+                            }
+                        }
+                    }
+                    WordText(text: q.prompt, glossary: bank.glossary).font(.body.bold()).lineSpacing(4)
                     if let code = q.code {
                         ScrollView(.horizontal) {
                             Text(highlightedCode(code)).font(.system(.body, design: .monospaced)).foregroundStyle(Color.foam).lineSpacing(5)
                                 .fixedSize().textSelection(.enabled)
                         }.card(.codeBackground)
                     }
-                    if q.kind == .selfCheck, let reference = q.reference {
+                    if q.kind == .selfCheck, let reference = notes.reference {
                         if revealed || selected != nil {
                             VStack(alignment: .leading, spacing: 8) {
                                 Text("参考译文").bold().foregroundStyle(Color.brand)
                                 Text(reference)
+                                explanation(notes, glossary: bank.glossary)
                             }.card()
                         } else {
                             Button { revealed = true } label: { Text("看参考译文").primaryAction() }
@@ -95,7 +136,7 @@ struct PracticeView: View {
                     if q.kind != .selfCheck || revealed || selected != nil {
                         VStack(spacing: 8) {
                             ForEach(Array(q.choices.enumerated()), id: \.element.id) { index, option in
-                                optionRow(q, option, index, selected, round.hasFeedback)
+                                optionRow(q, option, index, selected, round.hasFeedback, bank.glossary)
                             }
                         }
                     }
@@ -107,17 +148,49 @@ struct PracticeView: View {
                                 let result = selected == nil ? "查看答案，不计分" : selected == q.correctID ? "回答正确" : "已加入错题"
                                 Text("正确答案 \(letter(index))  ·  \(result)")
                                     .bold().foregroundStyle(Color.brand)
-                                if selected == nil { Text(q.choices[index].text) }
+                                if q.kind == .choice {
+                                    WordText(text: q.choices[index].text, glossary: bank.glossary).bold()
+                                }
+                                if let translation = notes.translation {
+                                    Label("整句翻译", systemImage: "character.bubble").font(.subheadline.bold()).foregroundStyle(Color.brand)
+                                    Text(translation).lineSpacing(4)
+                                }
+                                explanation(notes, glossary: bank.glossary)
                             }
-                            if let explanation = q.explanation { Text(explanation).lineSpacing(4) }
                             Text(q.source).detail()
                         }.card().id("feedback")
                     }
                 }.padding(20)
             }
             .onChange(of: round.hasFeedback) {
-                if round.hasFeedback { withAnimation { proxy.scrollTo("feedback", anchor: .bottom) } }
+                if round.hasFeedback { withAnimation { proxy.scrollTo("feedback", anchor: .top) } }
             }
+        }
+    }
+
+    @ViewBuilder
+    private func explanation(_ q: Question, glossary: [String: String]?) -> some View {
+        if let text = q.explanation {
+            Divider()
+            Label("解题思路", systemImage: "lightbulb").font(.subheadline.bold()).foregroundStyle(Color.brand)
+            if let evidence = q.evidence {
+                VStack(alignment: .leading, spacing: 4) {
+                    WordText(text: "原文「" + evidence + "」", glossary: glossary).lineSpacing(3)
+                    if let translation = q.evidenceTranslation { Text(translation).detail() }
+                }.font(.subheadline)
+            }
+            Text(text).lineSpacing(4)
+        }
+        if let tip = q.tip {
+            VStack(alignment: .leading, spacing: 6) {
+                Label("速记技巧", systemImage: "bolt").font(.subheadline.bold())
+                Text(tip).lineSpacing(3)
+            }.foregroundStyle(Color.deep).card(.foam)
+        }
+        if let pitfall = q.pitfall {
+            Label("易错提醒", systemImage: "exclamationmark.triangle")
+                .font(.subheadline.bold()).foregroundStyle(Color(rgb: 0x994800))
+            Text(pitfall).lineSpacing(3)
         }
     }
 
@@ -134,38 +207,42 @@ struct PracticeView: View {
         index < 26 ? String(UnicodeScalar(65 + index)!) : "\(index + 1)"
     }
 
-    private func optionRow(_ q: Question, _ option: Question.Option, _ index: Int, _ selected: String?, _ hasFeedback: Bool) -> some View {
+    @ViewBuilder
+    private func optionRow(_ q: Question, _ option: Question.Option, _ index: Int, _ selected: String?, _ hasFeedback: Bool, _ glossary: [String: String]?) -> some View {
         let selfCheck = q.kind == .selfCheck
         let correct = hasFeedback && !selfCheck && option.id == q.correctID
         let highlighted = correct || (selfCheck && option.id == selected)
         let wrong = !selfCheck && !correct && option.id == selected
         let tint: Color = highlighted ? .brand : wrong ? .wrong : .ink
         let shape = RoundedRectangle(cornerRadius: 16)
-        return Button { study.answer(option.id) } label: {
-            HStack(spacing: 12) {
-                if !selfCheck {
-                    Text(letter(index)).font(.subheadline.bold())
-                        .foregroundStyle(highlighted || wrong ? Color.white : .ink)
-                        .frame(width: 32, height: 32)
-                        .background(highlighted || wrong ? tint : Color.page, in: Circle())
-                }
-                Text(option.text).multilineTextAlignment(.leading).fontWeight(highlighted || wrong ? .bold : .regular)
-                Spacer(minLength: 0)
-                if highlighted || wrong {
-                    Image(systemName: wrong ? "xmark" : "checkmark")
-                        .accessibilityLabel(wrong ? "错选" : selfCheck ? "已选" : "正确答案")
-                }
+        let lookup = glossary != nil && q.kind == .choice && (lookingUpOptions || hasFeedback)
+        let row = HStack(spacing: 12) {
+            if !selfCheck {
+                Text(letter(index)).font(.subheadline.bold())
+                    .foregroundStyle(highlighted || wrong ? Color.white : .ink)
+                    .frame(width: 32, height: 32)
+                    .background(highlighted || wrong ? tint : Color.page, in: Circle())
             }
-            .padding(.horizontal, 16).padding(.vertical, 12)
-            .frame(minHeight: 52)
-            .foregroundStyle(tint)
-            .background(highlighted ? Color.foam : wrong ? .blush : .white, in: shape)
-            .overlay(shape.stroke(highlighted || wrong ? tint : .clear))
-            .contentShape(shape)
+            WordText(text: option.text, glossary: lookup ? glossary : nil).multilineTextAlignment(.leading).fontWeight(highlighted || wrong ? .bold : .regular)
+            Spacer(minLength: 0)
+            if highlighted || wrong {
+                Image(systemName: wrong ? "xmark" : "checkmark")
+                    .accessibilityLabel(wrong ? "错选" : selfCheck ? "已选" : "正确答案")
+            }
         }
-        .accessibilityIdentifier("option-\(index)")
-        .buttonStyle(.plain)
-        .allowsHitTesting(!hasFeedback)
+        .padding(.horizontal, 16).padding(.vertical, 12)
+        .frame(minHeight: 52)
+        .foregroundStyle(tint)
+        .background(highlighted ? Color.foam : wrong ? .blush : .white, in: shape)
+        .overlay(shape.stroke(highlighted || wrong ? tint : .clear))
+        .contentShape(shape)
+        if lookup || hasFeedback {
+            row
+        } else {
+            Button { study.answer(option.id) } label: { row }
+                .accessibilityIdentifier("option-\(index)")
+                .buttonStyle(.plain)
+        }
     }
 
     private func summary(_ round: Round) -> some View {
@@ -198,7 +275,7 @@ struct PracticeView: View {
                     Button { study.start(bank, "只练错题", mistakes) } label: { Text("只练错题").primaryAction() }
                 }
                 if !repeatQuestions.isEmpty {
-                    Button { study.start(bank, round.title, repeatQuestions) } label: { Text("再来一轮").primaryAction(!mistakes.isEmpty) }
+                    Button { study.start(bank, round.title, repeatQuestions, key: round.key) } label: { Text("再来一轮").primaryAction(!mistakes.isEmpty) }
                 }
                 Button("结束练习") { study.presenting = false }.frame(maxWidth: .infinity, minHeight: 44)
             }.padding(20)
@@ -208,6 +285,7 @@ struct PracticeView: View {
 
 private struct PassageView: View {
     let passage: Bank.Passage
+    let glossary: [String: String]?
     @State private var expanded = false
     @State private var page = 0
 
@@ -232,7 +310,7 @@ private struct PassageView: View {
                 }
             }
             let text = ScrollView {
-                Text(passage.text).lineSpacing(4).frame(maxWidth: .infinity, alignment: .leading)
+                WordText(text: passage.text, glossary: glossary).lineSpacing(4).frame(maxWidth: .infinity, alignment: .leading)
             }.accessibilityIdentifier("passage")
             if #available(iOS 18, *) {
                 text.modifier(PassagePaging(page: page))
@@ -262,5 +340,42 @@ private struct PassagePaging: ViewModifier {
             .onChange(of: page) { before, after in
                 withAnimation { position.scrollTo(y: max(0, offset + (after > before ? step : -step))) }
             }
+    }
+}
+
+private struct Definition: Identifiable {
+    let word, meaning: String
+    var id: String { word }
+}
+
+private struct WordText: View {
+    let text: String
+    let glossary: [String: String]?
+
+    var body: some View {
+        if let glossary {
+            Text(linkedWords(glossary)).tint(.ink)
+        } else {
+            Text(text)
+        }
+    }
+
+    private func linkedWords(_ glossary: [String: String]) -> AttributedString {
+        var result = AttributedString(text)
+        func link(_ match: Range<String.Index>) {
+            let word = String(text[match])
+            if glossary[word.lowercased()] != nil, let range = Range(match, in: result) {
+                result[range].link = URL(string: "quizword://lookup/" + word)
+                result[range].underlineStyle = .none
+            }
+        }
+        for match in text.ranges(of: #/[a-zA-Z]+(?:[-—][a-zA-Z]+)*(?:'[a-zA-Z]+|[0-9]+)?/#) {
+            if glossary[text[match].lowercased()] != nil {
+                link(match)
+            } else {
+                for part in text[match].ranges(of: #/[a-zA-Z]+(?:'[a-zA-Z]+)?/#) { link(part) }
+            }
+        }
+        return result
     }
 }

@@ -15,7 +15,41 @@ struct StudyChecks {
             let data = try Data(contentsOf: base.appending(path: entry.path))
             let bank = try entry.decode(data)
             precondition((try? entry.decode(data + Data([0]))) == nil)
+            precondition(bank.questions.allSatisfy { $0.explanation?.isEmpty == false })
+            if bank.id == "c" {
+                precondition(bank.questions.count == 214 && bank.collections.map { $0.questionIds.count } == [133, 41, 41])
+            }
             if bank.id == "english3" {
+                precondition(bank.questions.allSatisfy { ($0.translation ?? $0.reference)?.isEmpty == false })
+                precondition(bank.glossary?["pollution"] == "污染")
+                let old = try JSONDecoder().decode(Bank.self, from: Data(contentsOf: base.appending(path: "banks/english3-v1.json")))
+                let topic = "词汇语法"
+                let questions = old.questions.filter { $0.topic == topic }
+                let legacy = Round(id: UUID(), bank: old, title: topic, questions: questions, index: 47,
+                                   revealedIDs: Set(questions.prefix(47).map(\.id)))
+                let container = try ModelContainer(for: ProgressRecord.self, SavedRound.self, Attempt.self,
+                                                   configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+                container.mainContext.insert(SavedRound(data: try JSONEncoder().encode(legacy)))
+                try container.mainContext.save()
+                let study = try Study(container: container)
+                let group = bank.collections[0]
+                let key = PracticeKey.collection(bank.id, group.id)
+                study.start(bank, group.title, bank.ordered(group.questionIds), key: key)
+                study.revealAnswer()
+                study.start(bank, "全部题目", bank.questions, key: .all(bank.id))
+                study.start(bank, topic, [questions[0]])
+                study.revealAnswer()
+                study.advance()
+                let restored = try Study(container: container)
+                precondition(restored.rounds.count == 4 && restored.recent?.key == .all(bank.id))
+                let saved = restored.rounds[.topic(bank.id, topic)]!
+                restored.resume(saved)
+                precondition(restored.round?.id == legacy.id && restored.round?.current?.id == questions[47].id)
+                precondition(bank.annotated(restored.round!.current!).translation != nil)
+                restored.resume(restored.rounds[key])
+                precondition(restored.round?.index == 1 && restored.round?.finishedCount == 1)
+                precondition(restored.rounds[.topic(bank.id, topic)]?.finishedCount == 47)
+                print("通过 · 旧版快照兼容、专项、题集、全科、单题重练独立续练及译文回填")
                 precondition(bank.ordered(bank.collections[0].questionIds).count == 100)
                 for _ in 0..<200 {
                     let sample = bank.randomTen()
@@ -85,12 +119,21 @@ struct StudyChecks {
 private final class MockGitHub: URLProtocol, @unchecked Sendable {
     static var files: [String: Data] = [:]
     static var requests: [String] = []
+    static var rawUnavailable = false
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
     override func stopLoading() {}
     override func startLoading() {
         let url = request.url!
         Self.requests.append(url.lastPathComponent)
+        if Self.rawUnavailable && url.host == "raw.githubusercontent.com" {
+            client?.urlProtocol(self, didFailWithError: URLError(.secureConnectionFailed))
+            return
+        }
+        if url.host == "api.github.com" {
+            precondition(request.value(forHTTPHeaderField: "Accept") == "application/vnd.github.raw+json")
+            precondition(url.query == "ref=main")
+        }
         guard let data = Self.files[url.lastPathComponent] else {
             client?.urlProtocol(self, didFailWithError: URLError(.timedOut))
             return
@@ -112,25 +155,32 @@ private func checkUpdates(_ base: URL) async throws {
     let library = Library(base: base, directory: cache)
     precondition(library.banks.count == 2)
     let original = library.banks.first { $0.id == "c" }!
-    let data = try Data(contentsOf: base.appending(path: "banks/c-v1.json"))
-    let v2 = Data(String(decoding: data, as: UTF8.self).replacingOccurrences(of: "\"version\": 1", with: "\"version\": 2").utf8)
-    let digest = SHA256.hash(data: v2).map { String(format: "%02x", $0) }.joined()
+    let data = try Data(contentsOf: base.appending(path: "banks/c-v2.json"))
+    let v3 = Data(String(decoding: data, as: UTF8.self).replacingOccurrences(of: "\"version\": 2", with: "\"version\": 3").utf8)
+    let digest = SHA256.hash(data: v3).map { String(format: "%02x", $0) }.joined()
     var catalog = try JSONSerialization.jsonObject(with: Data(contentsOf: base.appending(path: "catalog.json"))) as! [String: Any]
     var entries = catalog["subjects"] as! [[String: Any]]
-    entries[0]["version"] = 2
-    entries[0]["path"] = "banks/c-v2.json"
+    entries[0]["version"] = 3
+    entries[0]["path"] = "banks/c-v3.json"
     entries[0]["sha256"] = digest
     catalog["subjects"] = entries
-    MockGitHub.files = ["catalog.json": try JSONSerialization.data(withJSONObject: catalog), "c-v2.json": data]
+    MockGitHub.files = ["catalog.json": try JSONSerialization.data(withJSONObject: catalog), "c-v3.json": data]
     await library.update(manual: true, session: session)
-    precondition(library.failed.count == 1 && library.banks.last?.version == 1)
-    precondition(MockGitHub.requests == ["catalog.json", "c-v2.json"])
-    MockGitHub.files["c-v2.json"] = v2
+    precondition(library.failed.count == 1 && library.banks.last?.version == 2)
+    precondition(MockGitHub.requests == ["catalog.json", "c-v3.json"])
+    MockGitHub.rawUnavailable = true
+    MockGitHub.requests = []
+    MockGitHub.files["c-v3.json"] = v3
     await library.update(manual: true, retry: library.failed.first, session: session)
-    precondition(library.failed.isEmpty && library.banks.last?.version == 2 && original.version == 1)
+    precondition(library.failed.isEmpty && library.banks.last?.version == 3 && original.version == 2)
+    precondition(MockGitHub.requests == ["c-v3.json", "c-v3.json"])
+    MockGitHub.requests = []
+    await library.update(manual: true, session: session)
+    precondition(library.failure == nil && MockGitHub.requests == ["catalog.json", "catalog.json"])
+    MockGitHub.rawUnavailable = false
     let reopened = Library(base: base, directory: cache)
     MockGitHub.files = [:]
     await reopened.update(manual: true, session: session)
-    precondition(reopened.failure != nil && reopened.banks.last?.version == 2)
-    print("通过 · 离线首启、按科更新、损坏拦截、重试、重启和超时回退")
+    precondition(reopened.failure != nil && reopened.banks.last?.version == 3)
+    print("通过 · 离线首启、按科更新、损坏拦截、备用下载、重试、重启和超时回退")
 }

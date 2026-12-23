@@ -1,0 +1,4098 @@
+{
+  "title": "C 语言程序设计",
+  "schemaVersion": 1,
+  "id": "c",
+  "version": 2,
+  "passages": [],
+  "collections": [
+    {
+      "title": "期末练习",
+      "id": "final",
+      "questionIds": [
+        "s-01",
+        "s-02",
+        "s-03",
+        "s-04",
+        "s-05",
+        "s-06",
+        "s-07",
+        "s-08",
+        "s-09",
+        "s-10",
+        "s-11",
+        "s-12",
+        "s-13",
+        "s-14",
+        "s-15",
+        "s-16",
+        "s-17",
+        "s-18",
+        "s-19",
+        "s-20",
+        "s-21",
+        "s-22",
+        "s-23",
+        "s-24",
+        "s-25",
+        "s-26",
+        "s-27",
+        "s-28",
+        "s-29",
+        "s-30",
+        "s-31",
+        "s-32",
+        "s-33",
+        "s-34",
+        "s-35",
+        "s-36",
+        "s-37",
+        "s-38",
+        "s-39",
+        "s-40",
+        "s-41",
+        "s-42",
+        "s-43",
+        "s-44",
+        "s-45",
+        "s-46",
+        "s-47",
+        "s-48",
+        "s-49",
+        "s-50",
+        "j-01",
+        "j-02",
+        "j-03",
+        "j-04",
+        "j-05",
+        "j-06",
+        "j-07",
+        "j-08",
+        "j-09",
+        "j-10",
+        "j-11",
+        "j-12",
+        "j-13",
+        "j-14",
+        "j-15",
+        "j-16",
+        "j-17",
+        "j-18",
+        "j-19",
+        "j-20",
+        "j-21",
+        "j-22",
+        "j-23",
+        "j-24",
+        "j-25",
+        "j-26",
+        "j-27",
+        "j-28",
+        "j-29",
+        "j-30",
+        "j-31",
+        "j-32",
+        "j-33",
+        "j-34",
+        "j-35",
+        "j-36",
+        "j-37",
+        "j-38",
+        "j-39",
+        "j-40",
+        "j-41",
+        "j-42",
+        "j-43",
+        "j-44",
+        "j-45",
+        "j-46",
+        "j-47",
+        "j-48",
+        "j-49",
+        "j-50",
+        "j-51",
+        "j-52",
+        "j-53",
+        "j-54",
+        "j-55",
+        "j-56",
+        "j-57",
+        "j-58",
+        "j-59",
+        "j-60",
+        "j-61",
+        "j-62",
+        "j-63",
+        "j-64",
+        "j-65",
+        "j-66",
+        "j-67",
+        "j-68",
+        "j-69",
+        "j-70",
+        "j-71",
+        "j-72",
+        "j-73",
+        "j-74",
+        "j-75",
+        "j-76",
+        "j-77",
+        "j-78",
+        "j-79",
+        "j-80",
+        "j-81",
+        "j-82",
+        "j-83"
+      ]
+    },
+    {
+      "title": "模拟卷一",
+      "id": "mock1",
+      "questionIds": [
+        "m1-01",
+        "m1-02",
+        "m1-03",
+        "m1-04",
+        "m1-05",
+        "m1-06",
+        "m1-07",
+        "m1-08",
+        "m1-09",
+        "m1-10",
+        "m1-11",
+        "m1-12",
+        "m1-13",
+        "m1-14",
+        "m1-15",
+        "m1-16",
+        "m1-17",
+        "m1-18",
+        "m1j-01",
+        "m1j-02",
+        "m1j-03",
+        "m1j-04",
+        "m1j-05",
+        "m1j-06",
+        "m1j-07",
+        "m1j-08",
+        "m1j-09",
+        "m1j-10",
+        "m1j-11",
+        "m1j-12",
+        "m1j-13",
+        "m1j-14",
+        "m1j-15",
+        "m1j-16",
+        "m1j-17",
+        "m1j-18",
+        "j-24",
+        "m1j-20",
+        "m1j-21",
+        "m1j-22",
+        "m1j-23"
+      ]
+    },
+    {
+      "title": "模拟卷二",
+      "id": "mock2",
+      "questionIds": [
+        "m2-01",
+        "m2-02",
+        "m2-03",
+        "m2-04",
+        "m2-05",
+        "m2-06",
+        "m2-07",
+        "m2-08",
+        "m2-09",
+        "m2-10",
+        "m2-11",
+        "m2-12",
+        "m2-13",
+        "m2-14",
+        "m2-15",
+        "m2-16",
+        "m2-17",
+        "m2-18",
+        "m2j-01",
+        "m2j-02",
+        "m2j-03",
+        "m2j-04",
+        "m2j-05",
+        "m2j-06",
+        "m2j-07",
+        "m2j-08",
+        "m2j-09",
+        "m2j-10",
+        "m2j-11",
+        "m2j-12",
+        "m2j-13",
+        "m2j-14",
+        "m2j-15",
+        "m2j-16",
+        "m2j-17",
+        "m2j-18",
+        "m2j-19",
+        "m2j-20",
+        "m2j-21",
+        "m2j-22",
+        "m2j-23"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "topic": "基本语法",
+      "prompt": "不符合 C 语言规定的复合语句是（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "{}"
+        },
+        {
+          "id": "b",
+          "text": "{;}"
+        },
+        {
+          "id": "c",
+          "text": "{x=0;}"
+        },
+        {
+          "id": "d",
+          "text": "{y=10}"
+        }
+      ],
+      "answerId": "d",
+      "id": "s-01",
+      "revision": 1,
+      "source": "期末练习 · 单选第 1 题",
+      "explanation": "看花括号里面的赋值语句。y=10 的末尾漏了分号，应写成 {y=10;}。空块 {} 和含空语句的 {;} 都合法。",
+      "tip": "先查花括号是否配对，再看里面每条赋值语句有没有分号。"
+    },
+    {
+      "id": "s-02",
+      "revision": 1,
+      "topic": "分支结构",
+      "prompt": "C 语言中的选择语句有两条，它们是（　）。",
+      "source": "期末练习 · 单选第 2 题",
+      "explanation": "先找能独立决定走哪条分支的关键字。if 检查条件，switch 根据值选择分支。else 和 case 都依附于它们。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "if 和 switch"
+        },
+        {
+          "id": "b",
+          "text": "if 和 else"
+        },
+        {
+          "id": "c",
+          "text": "switch 和 case"
+        },
+        {
+          "id": "d",
+          "text": "else 和 case"
+        }
+      ],
+      "answerId": "a",
+      "tip": "if、switch 管选择，for、while、do 管循环，break、continue 等负责跳转。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "在宿主环境中，C 程序的入口函数名为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "main"
+        },
+        {
+          "id": "b",
+          "text": "MAIN"
+        },
+        {
+          "id": "c",
+          "text": "name"
+        },
+        {
+          "id": "d",
+          "text": "function"
+        }
+      ],
+      "answerId": "a",
+      "id": "s-03",
+      "revision": 1,
+      "source": "期末练习 · 单选第 3 题",
+      "explanation": "在常见宿主环境中，程序由 main 开始执行。C 区分大小写，MAIN 是另一个名字。"
+    },
+    {
+      "topic": "注释",
+      "prompt": "多行注释语句使用的开始标记符为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "//"
+        },
+        {
+          "id": "b",
+          "text": "/*"
+        },
+        {
+          "id": "c",
+          "text": "*/"
+        },
+        {
+          "id": "d",
+          "text": "**"
+        }
+      ],
+      "answerId": "b",
+      "id": "s-04",
+      "revision": 1,
+      "source": "期末练习 · 单选第 4 题",
+      "explanation": "多行注释以 /* 开始，以 */ 结束。单行注释使用 //。",
+      "tip": "// 管到行尾，/* 和 */ 成对出现。"
+    },
+    {
+      "topic": "格式化输出",
+      "prompt": "用于输出表达式值的标准输出函数是（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "scanf()"
+        },
+        {
+          "id": "b",
+          "text": "print()"
+        },
+        {
+          "id": "c",
+          "text": "printf()"
+        },
+        {
+          "id": "d",
+          "text": "output()"
+        }
+      ],
+      "answerId": "c",
+      "id": "s-05",
+      "revision": 1,
+      "source": "期末练习 · 单选第 5 题",
+      "explanation": "printf() 是标准输出函数，scanf() 是输入函数，print() 不是C标准函数。",
+      "tip": "printf 输出，scanf 输入，两者的声明都在 stdio.h。"
+    },
+    {
+      "topic": "格式化输出",
+      "prompt": "在 printf() 的格式字符串中，每个格式符的先导字符为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "#"
+        },
+        {
+          "id": "b",
+          "text": "%"
+        },
+        {
+          "id": "c",
+          "text": "$"
+        },
+        {
+          "id": "d",
+          "text": "@"
+        }
+      ],
+      "answerId": "b",
+      "id": "s-06",
+      "revision": 1,
+      "source": "期末练习 · 单选第 6 题",
+      "explanation": "格式符如 %d、%f 等，以 % 开头。",
+      "tip": "%d 对应十进制整数，%f 常用于浮点数。",
+      "pitfall": "用 scanf 读入普通数值变量时要传地址。"
+    },
+    {
+      "topic": "编译与链接",
+      "prompt": "在 Windows 的常见开发环境中，C 源文件编译出的目标文件扩展名为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "cpp"
+        },
+        {
+          "id": "b",
+          "text": "exe"
+        },
+        {
+          "id": "c",
+          "text": "obj"
+        },
+        {
+          "id": "d",
+          "text": "C"
+        }
+      ],
+      "answerId": "c",
+      "id": "s-07",
+      "revision": 1,
+      "source": "期末练习 · 单选第 7 题",
+      "explanation": "题目停在编译这一步。常见 Windows 工具链生成 .obj 目标文件，继续链接才得到 .exe。",
+      "tip": "编译产生目标文件，链接得到可执行文件。"
+    },
+    {
+      "topic": "编译与链接",
+      "prompt": "在 Windows 下，C 目标文件链接生成的可执行文件扩展名为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "cpp"
+        },
+        {
+          "id": "b",
+          "text": "exe"
+        },
+        {
+          "id": "c",
+          "text": "obj"
+        },
+        {
+          "id": "d",
+          "text": "c"
+        }
+      ],
+      "answerId": "b",
+      "id": "s-08",
+      "revision": 1,
+      "source": "期末练习 · 单选第 8 题",
+      "explanation": "链接会把目标文件和需要的库组合成可运行的程序。在 Windows 下，可执行程序通常以 .exe 结尾。",
+      "tip": "编译产生目标文件，链接得到可执行文件。"
+    },
+    {
+      "id": "s-09",
+      "revision": 1,
+      "topic": "数学函数",
+      "prompt": "函数 sqrt(9) 的值为（　）。",
+      "source": "期末练习 · 单选第 9 题",
+      "explanation": "sqrt(9) 计算平方根，返回 3.0（double类型）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "3.0"
+        },
+        {
+          "id": "b",
+          "text": "81.0"
+        },
+        {
+          "id": "c",
+          "text": "18.0"
+        },
+        {
+          "id": "d",
+          "text": "9.0"
+        }
+      ],
+      "answerId": "a",
+      "tip": "sqrt 开平方，pow 求幂，返回值看函数声明。"
+    },
+    {
+      "id": "s-10",
+      "revision": 1,
+      "topic": "转义字符",
+      "prompt": "在 C 语言中，表示换行的转义字符为（　）。",
+      "source": "期末练习 · 单选第 10 题",
+      "explanation": "C语言中换行符是 \\n，而 \\f 是换页，\\r 是回车，\\m 无定义。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "\\f"
+        },
+        {
+          "id": "b",
+          "text": "\\r"
+        },
+        {
+          "id": "c",
+          "text": "\\n"
+        },
+        {
+          "id": "d",
+          "text": "\\m"
+        }
+      ],
+      "answerId": "c"
+    },
+    {
+      "id": "s-11",
+      "revision": 1,
+      "topic": "字符串",
+      "prompt": "字符串 \"a+b=12\\n\" 的长度为（　）。",
+      "source": "期末练习 · 单选第 11 题",
+      "explanation": "字符串包含字符：a、+、b、=、1、2、\\n（一个转义字符），共7个字符。strlen 返回7，不包含结束符 \\0。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "7"
+        },
+        {
+          "id": "c",
+          "text": "8"
+        },
+        {
+          "id": "d",
+          "text": "9"
+        }
+      ],
+      "answerId": "b",
+      "tip": "strlen 不数末尾的 \\0，分配空间时要多留一格。"
+    },
+    {
+      "topic": "变量定义",
+      "prompt": "要定义 a 和 b 两个整型变量，应使用（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "int a;b;"
+        },
+        {
+          "id": "b",
+          "text": "int a,b;"
+        },
+        {
+          "id": "c",
+          "text": "int a b;"
+        },
+        {
+          "id": "d",
+          "text": "int a:b;"
+        }
+      ],
+      "answerId": "b",
+      "id": "s-12",
+      "revision": 1,
+      "source": "期末练习 · 单选第 12 题",
+      "explanation": "正确形式：int a,b;，逗号分隔变量名。"
+    },
+    {
+      "id": "s-13",
+      "revision": 1,
+      "topic": "运算符",
+      "prompt": "下列数值中最大值是（　）。",
+      "source": "期末练习 · 单选第 13 题",
+      "explanation": "28/8=3（整数除法），35/13=2，28%8=4，35%5=0，最大为4。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "28/8"
+        },
+        {
+          "id": "b",
+          "text": "35/13"
+        },
+        {
+          "id": "c",
+          "text": "28%8"
+        },
+        {
+          "id": "d",
+          "text": "35%5"
+        }
+      ],
+      "answerId": "c",
+      "tip": "整数相除取商的整数部分，% 取余数。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "下列数值中最小值是（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "28/8"
+        },
+        {
+          "id": "b",
+          "text": "35/3"
+        },
+        {
+          "id": "c",
+          "text": "28%8"
+        },
+        {
+          "id": "d",
+          "text": "35%3"
+        }
+      ],
+      "answerId": "d",
+      "id": "s-14",
+      "revision": 1,
+      "source": "期末练习 · 单选第 14 题",
+      "explanation": "28/8=3，35/3=11，28%8=4，35%3=2，最小为2。",
+      "tip": "整数相除取商的整数部分，% 取余数。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "分别从整数 x 的初值 5 开始计算，哪个表达式的值最大？",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "x%=3"
+        },
+        {
+          "id": "b",
+          "text": "x+=10"
+        },
+        {
+          "id": "c",
+          "text": "x/=2"
+        },
+        {
+          "id": "d",
+          "text": "x*=4"
+        }
+      ],
+      "answerId": "d",
+      "id": "s-15",
+      "revision": 1,
+      "source": "期末练习 · 单选第 15 题",
+      "explanation": "x%=3 → x=2，x+=10 → x=15，x/=2 → x=2，x*=4 → x=20，最大值20。",
+      "tip": "先把 x += y 读成「把 x 加上 y 的结果存回 x」。"
+    },
+    {
+      "id": "s-16",
+      "revision": 1,
+      "topic": "运算符",
+      "prompt": "x 为 int 类型，x > 5 的逻辑否定是（　）。",
+      "source": "期末练习 · 单选第 16 题",
+      "explanation": "逻辑非 !(x>5) 等价于 x<=5。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "x < 5"
+        },
+        {
+          "id": "b",
+          "text": "x != 5"
+        },
+        {
+          "id": "c",
+          "text": "x >= 5"
+        },
+        {
+          "id": "d",
+          "text": "x <= 5"
+        }
+      ],
+      "answerId": "d",
+      "tip": "否定 > 得 <=，否定 <= 得 >。",
+      "pitfall": "记得用等号成立的值检验边界。"
+    },
+    {
+      "topic": "循环结构",
+      "prompt": "当处理问题时循环次数确定，最适合的循环方式为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "for"
+        },
+        {
+          "id": "b",
+          "text": "while"
+        },
+        {
+          "id": "c",
+          "text": "do-while"
+        },
+        {
+          "id": "d",
+          "text": "switch"
+        }
+      ],
+      "answerId": "a",
+      "id": "s-17",
+      "revision": 1,
+      "source": "期末练习 · 单选第 17 题",
+      "explanation": "for 循环通常用于已知循环次数，其循环变量初始化、条件判断、更新集中在一处。"
+    },
+    {
+      "topic": "循环结构",
+      "prompt": "循环体至少执行一次的循环语句为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "for"
+        },
+        {
+          "id": "b",
+          "text": "while"
+        },
+        {
+          "id": "c",
+          "text": "do-while"
+        },
+        {
+          "id": "d",
+          "text": "任一种"
+        }
+      ],
+      "answerId": "c",
+      "id": "s-18",
+      "revision": 1,
+      "source": "期末练习 · 单选第 18 题",
+      "explanation": "do-while 先执行循环体再判断条件，因此至少执行一次。",
+      "tip": "do 先做再问，while 和 for 先问再做。"
+    },
+    {
+      "topic": "流程控制",
+      "prompt": "流程控制类语句包括哪 3 类？",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "选择、循环、跳转"
+        },
+        {
+          "id": "b",
+          "text": "选择、循环、输入"
+        },
+        {
+          "id": "c",
+          "text": "选择、输入、输出"
+        },
+        {
+          "id": "d",
+          "text": "循环、选择、函数"
+        }
+      ],
+      "answerId": "a",
+      "id": "s-19",
+      "revision": 1,
+      "source": "期末练习 · 单选第 19 题",
+      "explanation": "C语言流程控制分为：选择（if、switch）、循环（for、while、do-while）、跳转（break、continue、goto、return）。",
+      "tip": "if、switch 管选择，for、while、do 管循环，break、continue 等负责跳转。"
+    },
+    {
+      "topic": "循环结构",
+      "prompt": "下列语句中，语法规定整体必须以分号结束的是（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "for"
+        },
+        {
+          "id": "b",
+          "text": "while"
+        },
+        {
+          "id": "c",
+          "text": "do-while"
+        },
+        {
+          "id": "d",
+          "text": "switch"
+        }
+      ],
+      "answerId": "c",
+      "id": "s-20",
+      "revision": 1,
+      "source": "期末练习 · 单选第 20 题",
+      "explanation": "do-while 语句的末尾必须有分号，如 do{...}while(条件);。单独的 do 不是完整语句。",
+      "tip": "do 先做再问，while 和 for 先问再做。"
+    },
+    {
+      "topic": "流程控制",
+      "prompt": "C 语言中的四条跳转语句除 goto、return 外，还有（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "break, const"
+        },
+        {
+          "id": "b",
+          "text": "static, continue"
+        },
+        {
+          "id": "c",
+          "text": "break, continue"
+        },
+        {
+          "id": "d",
+          "text": "while, extern"
+        }
+      ],
+      "answerId": "c",
+      "id": "s-21",
+      "revision": 1,
+      "source": "期末练习 · 单选第 21 题",
+      "explanation": "跳转语句包括 goto、return、break、continue。",
+      "tip": "if、switch 管选择，for、while、do 管循环，break、continue 等负责跳转。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "整数表达式 x>0 && y<=5 的逻辑否定为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "x<=0 || y>5"
+        },
+        {
+          "id": "b",
+          "text": "x>0 || y<=5"
+        },
+        {
+          "id": "c",
+          "text": "x<=0 && y>5"
+        },
+        {
+          "id": "d",
+          "text": "x<0 && y!=5"
+        }
+      ],
+      "answerId": "a",
+      "id": "s-22",
+      "revision": 1,
+      "source": "期末练习 · 单选第 22 题",
+      "explanation": " 互换。",
+      "tip": "整体取反时，各条件分别取反，&& 与 "
+    },
+    {
+      "topic": "数学函数",
+      "prompt": "表达式 floor(2.3457*100)/100 的值为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "2.35"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "2.34"
+        },
+        {
+          "id": "d",
+          "text": "2.345"
+        }
+      ],
+      "answerId": "c",
+      "id": "s-23",
+      "revision": 1,
+      "source": "期末练习 · 单选第 23 题",
+      "explanation": "2.3457*100 = 234.57，floor(234.57)=234.0，除以100得 2.34。",
+      "tip": "floor 向下取整。",
+      "pitfall": "向下取整和四舍五入是两种运算。"
+    },
+    {
+      "topic": "数学函数",
+      "prompt": "表达式 rand()%20 的取值范围是（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "1～19"
+        },
+        {
+          "id": "b",
+          "text": "1～20"
+        },
+        {
+          "id": "c",
+          "text": "0～19"
+        },
+        {
+          "id": "d",
+          "text": "0～20"
+        }
+      ],
+      "answerId": "c",
+      "id": "s-24",
+      "revision": 1,
+      "source": "期末练习 · 单选第 24 题",
+      "explanation": "rand() 返回 0 到 RAND_MAX 的整数，通常RAND_MAX至少为32767。对20取余得到 0~19。",
+      "tip": "正整数作除数时，非负数对它取余，最大余数比除数少 1。"
+    },
+    {
+      "topic": "数学函数",
+      "prompt": "假定 x=4.6，则 floor(x) 的值为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "4.0"
+        },
+        {
+          "id": "b",
+          "text": "4.6"
+        },
+        {
+          "id": "c",
+          "text": "4.5"
+        },
+        {
+          "id": "d",
+          "text": "5.0"
+        }
+      ],
+      "answerId": "a",
+      "id": "s-25",
+      "revision": 1,
+      "source": "期末练习 · 单选第 25 题",
+      "explanation": "floor(4.6) = 4.0，向下取整。",
+      "tip": "floor 向下取整。",
+      "pitfall": "向下取整和四舍五入是两种运算。"
+    },
+    {
+      "topic": "字符与常量",
+      "prompt": "C 语言中字符常量的起止标记符是（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "单引号"
+        },
+        {
+          "id": "b",
+          "text": "双引号"
+        },
+        {
+          "id": "c",
+          "text": "中括号"
+        },
+        {
+          "id": "d",
+          "text": "尖括号"
+        }
+      ],
+      "answerId": "a",
+      "id": "s-26",
+      "revision": 1,
+      "source": "期末练习 · 单选第 26 题",
+      "explanation": "字符常量用单引号括起，如 'A'。双引号用于字符串。",
+      "tip": "单引号围字符，双引号围字符串。"
+    },
+    {
+      "topic": "预处理",
+      "prompt": "每条预处理指令的首个非空白字符是（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "@"
+        },
+        {
+          "id": "b",
+          "text": "#"
+        },
+        {
+          "id": "c",
+          "text": "$"
+        },
+        {
+          "id": "d",
+          "text": "%"
+        }
+      ],
+      "answerId": "b",
+      "id": "s-27",
+      "revision": 1,
+      "source": "期末练习 · 单选第 27 题",
+      "explanation": "预处理命令以 # 开头，如 #include、#define。"
+    },
+    {
+      "topic": "格式化输入",
+      "prompt": "在 scanf() 的格式字符串中，每个格式符的先导字符为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "#"
+        },
+        {
+          "id": "b",
+          "text": "%"
+        },
+        {
+          "id": "c",
+          "text": "$"
+        },
+        {
+          "id": "d",
+          "text": "@"
+        }
+      ],
+      "answerId": "b",
+      "id": "s-28",
+      "revision": 1,
+      "source": "期末练习 · 单选第 28 题",
+      "explanation": "与 printf 类似，格式符以 % 开头，如 %d、%f。",
+      "tip": "%d 对应十进制整数，%f 常用于浮点数。",
+      "pitfall": "用 scanf 读入普通数值变量时要传地址。"
+    },
+    {
+      "topic": "数据类型",
+      "prompt": "在课程采用的常见 32 位 int、8 位字节环境中，int 占几个字节？",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "8"
+        }
+      ],
+      "answerId": "c",
+      "id": "s-29",
+      "revision": 1,
+      "source": "期末练习 · 单选第 29 题",
+      "explanation": "题设中 1 字节有 8 位，所以 32÷8=4。换平台时请看 sizeof(int)，不能一概认定为 4。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "以下运算符中优先级最高的是（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "()"
+        },
+        {
+          "id": "b",
+          "text": "="
+        },
+        {
+          "id": "c",
+          "text": "+"
+        },
+        {
+          "id": "d",
+          "text": "<"
+        }
+      ],
+      "answerId": "a",
+      "id": "s-30",
+      "revision": 1,
+      "source": "期末练习 · 单选第 30 题",
+      "explanation": "把 () 看作函数调用时，它属于后缀运算，优先于加法、比较和赋值。括号也可以显式指定先算哪一部分。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "下面的保留字不能作为函数返回类型的是（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "void"
+        },
+        {
+          "id": "b",
+          "text": "int"
+        },
+        {
+          "id": "c",
+          "text": "sizeof"
+        },
+        {
+          "id": "d",
+          "text": "long"
+        }
+      ],
+      "answerId": "c",
+      "id": "s-31",
+      "revision": 1,
+      "source": "期末练习 · 单选第 31 题",
+      "explanation": "sizeof 是运算符，不是数据类型，不能作为返回类型。",
+      "tip": "先找到函数名，左边看返回类型，右边看形参。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "以下函数声明的返回值类型为（　）。",
+      "code": "double* function();",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "实数型"
+        },
+        {
+          "id": "b",
+          "text": "实数指针型"
+        },
+        {
+          "id": "c",
+          "text": "函数指针型"
+        },
+        {
+          "id": "d",
+          "text": "数组型"
+        }
+      ],
+      "answerId": "b",
+      "id": "s-32",
+      "revision": 1,
+      "source": "期末练习 · 单选第 32 题",
+      "explanation": "double* 表示返回指向 double 的指针，即实数指针型。",
+      "tip": "先找到函数名，左边看返回类型，右边看形参。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "以下函数声明片段中，形参表存在语法错误的是（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "AA(int a, int b)"
+        },
+        {
+          "id": "b",
+          "text": "AA(int, int)"
+        },
+        {
+          "id": "c",
+          "text": "AA(int a; int b)"
+        },
+        {
+          "id": "d",
+          "text": "AA(int a, int)"
+        }
+      ],
+      "answerId": "c",
+      "id": "s-33",
+      "revision": 1,
+      "source": "期末练习 · 单选第 33 题",
+      "explanation": "参数列表中的各项应用逗号分隔，不能用分号。选项C AA(int a;int b) 错误。",
+      "tip": "形参之间用逗号，函数原型末尾用分号。"
+    },
+    {
+      "topic": "作用域",
+      "prompt": "在函数定义中，形参可以在哪个范围内使用（不考虑同名遮蔽）？",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "程序"
+        },
+        {
+          "id": "b",
+          "text": "文件"
+        },
+        {
+          "id": "c",
+          "text": "函数"
+        },
+        {
+          "id": "d",
+          "text": "参数表"
+        }
+      ],
+      "answerId": "c",
+      "id": "s-34",
+      "revision": 1,
+      "source": "期末练习 · 单选第 34 题",
+      "explanation": "形参在函数体中可用，出了函数就失效。这里问的是能使用的范围，按标准术语它具有块作用域。"
+    },
+    {
+      "topic": "作用域",
+      "prompt": "在函数体内定义的变量具有（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "全局作用域"
+        },
+        {
+          "id": "b",
+          "text": "局部作用域"
+        },
+        {
+          "id": "c",
+          "text": "文件作用域"
+        },
+        {
+          "id": "d",
+          "text": "函数作用域"
+        }
+      ],
+      "answerId": "b",
+      "id": "s-35",
+      "revision": 1,
+      "source": "期末练习 · 单选第 35 题",
+      "explanation": "函数体内定义的局部变量通常只能从声明处用到所在代码块末尾。出了这对花括号，外面不能直接用这个名字。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "设 x 和 y 为逻辑值，则 x && y 为真的条件是（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "它们均为真"
+        },
+        {
+          "id": "b",
+          "text": "其中一个为真"
+        },
+        {
+          "id": "c",
+          "text": "它们均为假"
+        },
+        {
+          "id": "d",
+          "text": "其中一个为假"
+        }
+      ],
+      "answerId": "a",
+      "id": "s-36",
+      "revision": 1,
+      "source": "期末练习 · 单选第 36 题",
+      "explanation": "逻辑与 && 只有两个操作数均为真（非0）时结果才为真。",
+      "tip": "与要全真，或怕全假，非把真假翻转。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "以下函数的返回值类型为（　）。",
+      "code": "extern char* f1(char* x){return x;}",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "extern"
+        },
+        {
+          "id": "b",
+          "text": "char*"
+        },
+        {
+          "id": "c",
+          "text": "char"
+        },
+        {
+          "id": "d",
+          "text": "int"
+        }
+      ],
+      "answerId": "b",
+      "id": "s-37",
+      "revision": 1,
+      "source": "期末练习 · 单选第 37 题",
+      "explanation": "函数返回类型为 char*（字符指针），extern 是存储类说明符。",
+      "tip": "先找到函数名，左边看返回类型，右边看形参。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "以下函数的名称为（　）。",
+      "code": "static int f1(int x,int y){return x+y;}",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "static"
+        },
+        {
+          "id": "b",
+          "text": "int"
+        },
+        {
+          "id": "c",
+          "text": "f1"
+        },
+        {
+          "id": "d",
+          "text": "return"
+        }
+      ],
+      "answerId": "c",
+      "id": "s-38",
+      "revision": 1,
+      "source": "期末练习 · 单选第 38 题",
+      "explanation": "函数名是标识符 f1，static 限定作用域为本文件。"
+    },
+    {
+      "topic": "枚举类型",
+      "prompt": "枚举类型中每个枚举常量的值都是一个（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "整数"
+        },
+        {
+          "id": "b",
+          "text": "浮点数"
+        },
+        {
+          "id": "c",
+          "text": "字符"
+        },
+        {
+          "id": "d",
+          "text": "逻辑值"
+        }
+      ],
+      "answerId": "a",
+      "id": "s-39",
+      "revision": 1,
+      "source": "期末练习 · 单选第 39 题",
+      "explanation": "枚举常量是整型常量，默认从0开始递增，也可显式赋值。",
+      "tip": "枚举首项默认是 0，指定某一项后，下一项从它加 1。"
+    },
+    {
+      "topic": "存储类别",
+      "prompt": "若只允许在本程序文件内调用一个函数，应在函数定义前加什么关键字？",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "static"
+        },
+        {
+          "id": "b",
+          "text": "auto"
+        },
+        {
+          "id": "c",
+          "text": "default"
+        },
+        {
+          "id": "d",
+          "text": "extern"
+        }
+      ],
+      "answerId": "a",
+      "id": "s-40",
+      "revision": 1,
+      "source": "期末练习 · 单选第 40 题",
+      "explanation": "static 关键字使函数具有内部链接，只在当前文件可见。"
+    },
+    {
+      "topic": "字符与常量",
+      "prompt": "要定义一个有类型的只读对象并进行类型检查，应使用哪个保留字？",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "const"
+        },
+        {
+          "id": "b",
+          "text": "static"
+        },
+        {
+          "id": "c",
+          "text": "continue"
+        },
+        {
+          "id": "d",
+          "text": "case"
+        }
+      ],
+      "answerId": "a",
+      "id": "s-41",
+      "revision": 1,
+      "source": "期末练习 · 单选第 41 题",
+      "explanation": "const 是类型限定符。写 const int n=5 时，n 有明确的 int 类型，之后不能直接给它赋值。宏则先做文本替换。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "设 x 和 y 为逻辑值，则 x || y 为假的条件是（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "它们均为真"
+        },
+        {
+          "id": "b",
+          "text": "其中一个为真"
+        },
+        {
+          "id": "c",
+          "text": "它们均为假"
+        },
+        {
+          "id": "d",
+          "text": "其中一个为假"
+        }
+      ],
+      "answerId": "c",
+      "id": "s-42",
+      "revision": 1,
+      "source": "期末练习 · 单选第 42 题",
+      "explanation": "逻辑或 || 只有两个操作数均为假时结果才为假。",
+      "tip": "与要全真，或怕全假，非把真假翻转。"
+    },
+    {
+      "topic": "作用域",
+      "prompt": "在函数外定义且未用 static 限制外部链接的变量，按课程术语具有（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "全局作用域"
+        },
+        {
+          "id": "b",
+          "text": "局部作用域"
+        },
+        {
+          "id": "c",
+          "text": "文件内部作用域"
+        },
+        {
+          "id": "d",
+          "text": "函数作用域"
+        }
+      ],
+      "answerId": "a",
+      "id": "s-43",
+      "revision": 1,
+      "source": "期末练习 · 单选第 43 题",
+      "explanation": "先看定义位置，再看 static。函数外的定义有文件作用域，未限为内部链接的普通全局变量通常还可以经 extern 跨文件引用。"
+    },
+    {
+      "topic": "进制转换",
+      "prompt": "十进制数 25 表示成符合 C 语言规定的十六进制数为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "019"
+        },
+        {
+          "id": "b",
+          "text": "0x19"
+        },
+        {
+          "id": "c",
+          "text": "0x25"
+        },
+        {
+          "id": "d",
+          "text": "025"
+        }
+      ],
+      "answerId": "b",
+      "id": "s-44",
+      "revision": 1,
+      "source": "期末练习 · 单选第 44 题",
+      "explanation": "十六进制前缀 0x 或 0X，25的十六进制是 0x19。",
+      "tip": "0x 开头看十六进制，前导 0 后全是 0 到 7 时看八进制。"
+    },
+    {
+      "topic": "数据类型",
+      "prompt": "假定 int 占 4 字节、double 占 8 字节，以下哪个表达式的值最大？",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "sizeof(int)"
+        },
+        {
+          "id": "b",
+          "text": "sizeof(double)"
+        },
+        {
+          "id": "c",
+          "text": "sizeof(50)"
+        },
+        {
+          "id": "d",
+          "text": "sizeof('F')"
+        }
+      ],
+      "answerId": "b",
+      "id": "s-45",
+      "revision": 1,
+      "source": "期末练习 · 单选第 45 题",
+      "explanation": "50 和 'F' 在 C 中都是 int，因此 A、C、D 都是 4。double 占 8 字节，B 最大。",
+      "pitfall": "在 C 里普通字符常量 'F' 是 int，char 变量才按 char 计算大小。"
+    },
+    {
+      "topic": "数据类型",
+      "prompt": "下列表达式中结果为字符型的是（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "'F'+3"
+        },
+        {
+          "id": "b",
+          "text": "2+'a'"
+        },
+        {
+          "id": "c",
+          "text": "(char)36"
+        },
+        {
+          "id": "d",
+          "text": "'a'+'b'"
+        }
+      ],
+      "answerId": "c",
+      "id": "s-46",
+      "revision": 1,
+      "source": "期末练习 · 单选第 46 题",
+      "explanation": "(char)36 将整数36强制转换为 char，结果为字符型（ASCII 36对应'$'）。其他表达式结果为 int。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "下面正确的函数原型语句是（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "int Function(void a);"
+        },
+        {
+          "id": "b",
+          "text": "void Function(int);"
+        },
+        {
+          "id": "c",
+          "text": "int Function(a);"
+        },
+        {
+          "id": "d",
+          "text": "void int(double a);"
+        }
+      ],
+      "answerId": "b",
+      "id": "s-47",
+      "revision": 1,
+      "source": "期末练习 · 单选第 47 题",
+      "explanation": "void Function(int);是合法的函数原型。A中void a错误，C缺少类型，D中void int错误。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "一个函数定义包含的两部分是（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "函数头和函数体"
+        },
+        {
+          "id": "b",
+          "text": "函数头和函数尾"
+        },
+        {
+          "id": "c",
+          "text": "函数原型和函数体"
+        },
+        {
+          "id": "d",
+          "text": "函数名和参数表"
+        }
+      ],
+      "answerId": "a",
+      "id": "s-48",
+      "revision": 1,
+      "source": "期末练习 · 单选第 48 题",
+      "explanation": "函数头（返回类型、函数名、参数表）和函数体（花括号内的代码块）。"
+    },
+    {
+      "topic": "存储类别",
+      "prompt": "在函数体中定义一个静态变量时，选用的存储属性关键字为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "static"
+        },
+        {
+          "id": "b",
+          "text": "extern"
+        },
+        {
+          "id": "c",
+          "text": "auto"
+        },
+        {
+          "id": "d",
+          "text": "register"
+        }
+      ],
+      "answerId": "a",
+      "id": "s-49",
+      "revision": 1,
+      "source": "期末练习 · 单选第 49 题",
+      "explanation": "static 用于定义静态局部变量，其生命周期为整个程序运行期，但作用域仍在函数内。",
+      "tip": "区分「在哪里能用」和「能保留多久」。静态局部变量离开函数后仍保留值。"
+    },
+    {
+      "topic": "存储类别",
+      "prompt": "在函数体中定义普通自动变量时，可以选用的默认存储类别关键字为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "static"
+        },
+        {
+          "id": "b",
+          "text": "extern"
+        },
+        {
+          "id": "c",
+          "text": "auto"
+        },
+        {
+          "id": "d",
+          "text": "register"
+        }
+      ],
+      "answerId": "c",
+      "id": "s-50",
+      "revision": 1,
+      "source": "期末练习 · 单选第 50 题",
+      "explanation": "函数体内普通局部变量默认具有自动存储期，关键字 auto 通常省略。register 则额外提示寄存器存储。",
+      "tip": "区分「在哪里能用」和「能保留多久」。静态局部变量离开函数后仍保留值。"
+    },
+    {
+      "topic": "预处理",
+      "prompt": "若要在程序文件中使用标准输入和输出函数，则需要引入的系统头文件为stdio.h。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-01",
+      "revision": 1,
+      "source": "期末练习 · 判断第 1 题",
+      "explanation": "printf、scanf 等函数声明在 stdio.h 中。",
+      "tip": "printf 输出，scanf 输入，两者的声明都在 stdio.h。"
+    },
+    {
+      "topic": "预处理",
+      "prompt": "当需要在程序文件中引入系统头文件时，不需要使用#include 命令。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-02",
+      "revision": 1,
+      "source": "期末练习 · 判断第 2 题",
+      "explanation": "例如要使用标准输入输出头文件，通常在文件开头写 #include <stdio.h>。题干说不需要包含指令，因此判错。",
+      "tip": "printf 输出，scanf 输入，两者的声明都在 stdio.h。"
+    },
+    {
+      "id": "j-03",
+      "revision": 1,
+      "topic": "注释",
+      "prompt": "在 C 语言程序中，只有一种使用注释的方法。（按 C99 及以后版本）",
+      "source": "期末练习 · 判断第 3 题",
+      "explanation": "有 // 单行注释和 /* */ 多行注释两种。",
+      "kind": "judge",
+      "answer": false,
+      "tip": "// 管到行尾，/* 和 */ 成对出现。"
+    },
+    {
+      "id": "j-04",
+      "revision": 1,
+      "topic": "标识符",
+      "prompt": "在基本英文字符范围内，标识符的首字符只能是英文字母或下划线，不能是数字。",
+      "source": "期末练习 · 判断第 4 题",
+      "explanation": "标识符由字母、数字、下划线组成，且不能以数字开头。",
+      "kind": "judge",
+      "answer": true,
+      "tip": "标识符不能用关键字，也不能以数字开头。"
+    },
+    {
+      "id": "j-05",
+      "revision": 1,
+      "topic": "格式化输出",
+      "prompt": "下列语句输出的 x 所占宽度将小于 6 个字符位置。",
+      "source": "期末练习 · 判断第 5 题",
+      "explanation": "%6d 中的 6 是最小宽度。数字不足 6 位会补空格，超过 6 位则完整输出，所以不会小于 6。",
+      "code": "printf(\"%6d\", x);",
+      "kind": "judge",
+      "answer": false
+    },
+    {
+      "topic": "注释",
+      "prompt": "注释语句的内容不会作为程序指令出现在目标代码中。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-06",
+      "revision": 1,
+      "source": "期末练习 · 判断第 6 题",
+      "explanation": "编译前的预处理会把注释替换为空白，注释不作为可执行指令进入目标代码。"
+    },
+    {
+      "topic": "变量定义",
+      "prompt": "在一条普通变量声明中，各变量共用同一组基本类型说明符。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-07",
+      "revision": 1,
+      "source": "期末练习 · 判断第 7 题",
+      "explanation": "同一条普通声明共用基本类型，如 int a,b;。但 int *p,x; 里的 p 是指针、x 是整数，声明符还会影响最终类型。"
+    },
+    {
+      "topic": "变量定义",
+      "prompt": "在一条变量定义语句中，当同时定义多个变量时，各变量之间只能使用逗号分开。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-08",
+      "revision": 1,
+      "source": "期末练习 · 判断第 8 题",
+      "explanation": "语法规定使用逗号，不能用分号或其他符号。"
+    },
+    {
+      "topic": "变量定义",
+      "prompt": "在一条变量定义语句中，定义的变量和赋给它的初值之间只能使用等号(=)。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-09",
+      "revision": 1,
+      "source": "期末练习 · 判断第 9 题",
+      "explanation": "例如 int x = 5; 中，等号左边是正在定义的变量，右边是初值。这里的 = 属于初始化语法。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "减量表达式--y 表示成赋值表达式为y=y-1。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-10",
+      "revision": 1,
+      "source": "期末练习 · 判断第 10 题",
+      "explanation": "前缀自减 --y 等效于 y = y - 1，且表达式的值为新值。",
+      "tip": "前置先改后用，后置先用原值再改。",
+      "pitfall": "分清表达式的值和执行后变量的值。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "表达式x=x+1 表示成增量表达式为++x。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-11",
+      "revision": 1,
+      "source": "期末练习 · 判断第 11 题",
+      "explanation": "x = x + 1 与 ++x 功能相同（假设无其他副作用）。",
+      "tip": "前置先改后用，后置先用原值再改。",
+      "pitfall": "分清表达式的值和执行后变量的值。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "关系表达式(x==0)的等价表达式为(!x)。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-12",
+      "revision": 1,
+      "source": "期末练习 · 判断第 12 题",
+      "explanation": "当 x 为0时，x==0 为真（1），!x 也为1；当 x 非0时，两者均为0（假）。因此逻辑等价。",
+      "tip": "0 为假，其余为真，负数也算真。"
+    },
+    {
+      "topic": "循环结构",
+      "prompt": "在 for 循环语句的头部，for 后面括号内的各表达式之间使用逗号分开。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-13",
+      "revision": 1,
+      "source": "期末练习 · 判断第 13 题",
+      "explanation": "for 括号内有三个表达式，用分号 ; 分隔，例如 for(i=0; i<10; i++)。",
+      "tip": "for 的三个位置用两个分号隔开，省略内容也要保留分号。"
+    },
+    {
+      "topic": "循环结构",
+      "prompt": "for 循环语句能够被转换为while 循环语句。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-14",
+      "revision": 1,
+      "source": "期末练习 · 判断第 14 题",
+      "explanation": "把初始化移到 while 前，条件留在括号里，更新放在每轮末尾。遇到 continue 时也要确保先执行更新。"
+    },
+    {
+      "topic": "循环结构",
+      "prompt": "在for循环语句的头部，for后面括号内共有2个表达式位置。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-15",
+      "revision": 1,
+      "source": "期末练习 · 判断第 15 题",
+      "explanation": "有三个表达式位置（初始化、条件、循环后操作），即使省略也保留分号。",
+      "tip": "for 的三个位置用两个分号隔开，省略内容也要保留分号。"
+    },
+    {
+      "topic": "指针",
+      "prompt": "若一维数组的定义为\"char* a[8];\",则数组a元素的类型为字符指针型。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-16",
+      "revision": 1,
+      "source": "期末练习 · 判断第 16 题",
+      "explanation": "char *a[8] 是含有8个指向 char 的指针的数组，元素类型为 char*。",
+      "tip": "先读 a[8] 确定是数组，再读 char * 确定元素类型。"
+    },
+    {
+      "topic": "字符串",
+      "prompt": "字符串函数strlen()的返回值类型为字符指针。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-17",
+      "revision": 1,
+      "source": "期末练习 · 判断第 17 题",
+      "explanation": "strlen 返回 size_t（无符号整数），表示字符串长度。"
+    },
+    {
+      "topic": "类型别名",
+      "prompt": "使用 typedef char BB[10][50]; 会直接创建一个名为 BB 的二维字符数组变量。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-18",
+      "revision": 1,
+      "source": "期末练习 · 判断第 18 题",
+      "explanation": "typedef 定义的是类型别名，BB 代表类型 char[10][50]，而不是一个数组变量。",
+      "tip": "typedef 给类型起别名。再用这个名字声明变量，才有具体对象。"
+    },
+    {
+      "topic": "类型别名",
+      "prompt": "执行\"typedef char charType;\" 语句后，在使用char定义字符变量的地方都可以使用字符类型标识符charType来定义字符变量。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-19",
+      "revision": 1,
+      "source": "期末练习 · 判断第 19 题",
+      "explanation": "charType 是 char 的别名，可互换使用。",
+      "tip": "typedef 给类型起别名。再用这个名字声明变量，才有具体对象。"
+    },
+    {
+      "topic": "字符串",
+      "prompt": "调用字符串函数strcmp()时需要带有两个参数。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-20",
+      "revision": 1,
+      "source": "期末练习 · 判断第 20 题",
+      "explanation": "strcmp(s1, s2)比较两个字符串，返回整型。"
+    },
+    {
+      "topic": "数组",
+      "prompt": "一维数组的定义中，给数组赋初值的部分是用一对圆括号括起来的数据表。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-21",
+      "revision": 1,
+      "source": "期末练习 · 判断第 21 题",
+      "explanation": "初始化列表使用花括号 {}，例如 int a[3] = {1,2,3};。"
+    },
+    {
+      "topic": "数组",
+      "prompt": "假定二维数组的定义语句为\"double a[M][N];\", 则每个数组元素的行下标取值范围在0~M-1之间。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-22",
+      "revision": 1,
+      "source": "期末练习 · 判断第 22 题",
+      "explanation": "C语言数组下标从0开始，因此行下标范围为 0 到 M-1。",
+      "tip": "下标从 0 数，先行后列。"
+    },
+    {
+      "topic": "字符串",
+      "prompt": "字符串允许为空，并且其长度为0。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-23",
+      "revision": 1,
+      "source": "期末练习 · 判断第 23 题",
+      "explanation": "空字符串 \"\" 只包含一个 \\0，strlen 返回0。",
+      "tip": "strlen 不数末尾的 \\0，分配空间时要多留一格。"
+    },
+    {
+      "topic": "字符串",
+      "prompt": "存储一个长度为0的空字符串至少需要占用1个字节的存储空间。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-24",
+      "revision": 1,
+      "source": "期末练习 · 判断第 24 题 · 模拟卷一判断第 19 题",
+      "explanation": "字符串结束符 \\0 必须存储，占1字节。",
+      "tip": "strlen 不数末尾的 \\0，分配空间时要多留一格。"
+    },
+    {
+      "topic": "字符串",
+      "prompt": "在 char a[10][20] 中，每一行最多能保存长度为 20 的 C 字符串。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-25",
+      "revision": 1,
+      "source": "期末练习 · 判断第 25 题",
+      "explanation": "每个字符串最大长度为19（因为需要1字节存放 \\0），或说数组每行可存储20个字符，但字符串长度不包括结束符。",
+      "tip": "strlen 不数末尾的 \\0，分配空间时要多留一格。"
+    },
+    {
+      "topic": "指针",
+      "prompt": "在定义指针变量的语句中，对指针变量可以赋初值。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-26",
+      "revision": 1,
+      "source": "期末练习 · 判断第 26 题",
+      "explanation": "指针存地址，定义时就可以给它一个匹配的地址。例如 int x=1; int *p=&x; 让 p 指向 x。"
+    },
+    {
+      "topic": "指针",
+      "prompt": "指针变量所指对象的类型也可以是指针类型。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-27",
+      "revision": 1,
+      "source": "期末练习 · 判断第 27 题",
+      "explanation": "看星号的层级。int **pp 中 pp 指向的对象就是 int * 类型，指针也可以指向指针。"
+    },
+    {
+      "topic": "指针",
+      "prompt": "已知\"int a[10],*p=a;\", 则进行p++运算是允许的。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-28",
+      "revision": 1,
+      "source": "期末练习 · 判断第 28 题",
+      "explanation": "p 是指针变量，可自增指向下一个元素。"
+    },
+    {
+      "topic": "数组",
+      "prompt": "假定a是一个一维数组，则进行a++运算是不允许的。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-29",
+      "revision": 1,
+      "source": "期末练习 · 判断第 29 题",
+      "explanation": "数组名在大多数表达式中会转为首元素指针，但它不是可修改的指针变量。可另设指针 p 再执行 p++。",
+      "tip": "数组名不能自增，指向数组元素的指针变量可以在合法范围内移动。"
+    },
+    {
+      "topic": "指针",
+      "prompt": "已知\"int a[10],*p=a;\", 则进行p++运算是不允许的。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-30",
+      "revision": 1,
+      "source": "期末练习 · 判断第 30 题",
+      "explanation": "p 是一个独立的指针变量，初始化为 a 后仍能自增到下一个元素。不能自增的是数组名 a。",
+      "tip": "数组名不能自增，指向数组元素的指针变量可以在合法范围内移动。"
+    },
+    {
+      "topic": "数组",
+      "prompt": "假定a是一个二维数组，则a+i的值与&a[i]的值相等。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-31",
+      "revision": 1,
+      "source": "期末练习 · 判断第 31 题",
+      "explanation": "a 是首行地址，a+i 是第 i 行地址，&a[i] 也是第 i 行地址，数值相等。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "在一个函数定义中，参数表可以为空。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-32",
+      "revision": 1,
+      "source": "期末练习 · 判断第 32 题",
+      "explanation": "定义无参数函数可以写 int f(void){return 0;}，也可以用空括号。注意，旧版 C 中如果只声明 f()，含义是没有指定参数信息。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "函数定义中的具名形参可以直接声明为 void 类型。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-33",
+      "revision": 1,
+      "source": "期末练习 · 判断第 33 题",
+      "explanation": "void 不能作为参数类型，只能单独使用表示无参数。不能写 int f(void a)。"
+    },
+    {
+      "topic": "数组",
+      "prompt": "假定 a 是二维数组，第一行与第一行第一个元素的起始地址相同。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-34",
+      "revision": 1,
+      "source": "期末练习 · 判断第 34 题",
+      "explanation": "起始位置相同，步长不同。a 指向第一行，a[0] 通常转换为指向第一个元素的指针。这里比较起始地址，不直接比较不兼容的指针类型。"
+    },
+    {
+      "topic": "数组",
+      "prompt": "假定a是一个二维数组，则进行a++运算是允许的。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-35",
+      "revision": 1,
+      "source": "期末练习 · 判断第 35 题",
+      "explanation": "a 表示数组，不能给整个数组重新赋值。a++ 要把新值写回 a，所以不合法。",
+      "tip": "数组名不能自增，指向数组元素的指针变量可以在合法范围内移动。"
+    },
+    {
+      "topic": "数组",
+      "prompt": "假定a是一个二维数组，则数组名a的值和&a[0]的值不等。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-36",
+      "revision": 1,
+      "source": "期末练习 · 判断第 36 题",
+      "explanation": "&a[0] 是取首行的地址，与 a 数值相等，所以此说法错误。"
+    },
+    {
+      "topic": "字符串",
+      "prompt": "调用字符串函数strlen()时需要带有一个参数。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-37",
+      "revision": 1,
+      "source": "期末练习 · 判断第 37 题",
+      "explanation": "strlen(字符串指针) 只需一个参数。"
+    },
+    {
+      "topic": "字符串",
+      "prompt": "调用字符串函数strcat()时需要带有一个参数。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-38",
+      "revision": 1,
+      "source": "期末练习 · 判断第 38 题",
+      "explanation": "strcat(dest, src) 需要两个参数，将 src 拼接到 dest 后。"
+    },
+    {
+      "topic": "指针",
+      "prompt": "在定义指针变量的语句\"int *p,pp;\"中，p和pp具有不同的数据类型。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-39",
+      "revision": 1,
+      "source": "期末练习 · 判断第 39 题",
+      "explanation": "p是 int*，pp 是 int，类型不同。",
+      "tip": "每个变量单独数星号。一个 * 是一级指针，两个 * 是二级指针。"
+    },
+    {
+      "topic": "指针",
+      "prompt": "假定一个数据对象为int*类型，则指向该对象的指针类型仍为int*。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-40",
+      "revision": 1,
+      "source": "期末练习 · 判断第 40 题",
+      "explanation": "指向 int* 的指针应为 int**，而非 int*。",
+      "tip": "每个变量单独数星号。一个 * 是一级指针，两个 * 是二级指针。"
+    },
+    {
+      "topic": "指针",
+      "prompt": "定义 int x=3, *p=&x, **pp=p; 时，pp 的初始化类型正确。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-41",
+      "revision": 1,
+      "source": "期末练习 · 判断第 41 题",
+      "explanation": "pp 是 int **，需要 int * 对象的地址。p 只是 int *，要用 &p 初始化 pp，即 int **pp = &p;。",
+      "tip": "每个变量单独数星号。一个 * 是一级指针，两个 * 是二级指针。"
+    },
+    {
+      "topic": "指针",
+      "prompt": "在 int x=3; const int *p=&x; 中，不能通过 p 修改 x，但 p 本身可以改指向其他整型对象。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-42",
+      "revision": 1,
+      "source": "期末练习 · 判断第 42 题",
+      "explanation": "看 const 在星号哪一侧。const int *p 限制通过 p 改值，p 本身仍可改指向。int *const p 才固定指向。原题“常量指针”有歧义，现按明确含义表述。",
+      "tip": "const int *p 限制通过 p 改值，int *const p 限制 p 改指向。"
+    },
+    {
+      "topic": "文件操作",
+      "prompt": "在C语言中，打开一个数据文件的系统函数为fopen(),它带有两个字符串参数，用来给定文件名和打开方式。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-43",
+      "revision": 1,
+      "source": "期末练习 · 判断第 43 题",
+      "explanation": "记住 fopen(\"data.txt\", \"r\")，第一个字符串给出文件名，第二个字符串给出打开方式。",
+      "tip": "fopen(文件名, 打开方式)，一个说明打开谁，一个说明怎么开。"
+    },
+    {
+      "topic": "文件操作",
+      "prompt": "fopen() 只带一个字符串参数，用于给定文件的打开方式。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-44",
+      "revision": 1,
+      "source": "期末练习 · 判断第 44 题",
+      "explanation": "fopen 要知道打开哪个文件和如何打开，需要文件名与模式两个字符串，只有模式不够。",
+      "tip": "fopen(文件名, 打开方式)，一个说明打开谁，一个说明怎么开。"
+    },
+    {
+      "topic": "文件操作",
+      "prompt": "每次只能向文本文件中写入一个字符，不能一次写入一个字符串。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-45",
+      "revision": 1,
+      "source": "期末练习 · 判断第 45 题",
+      "explanation": "例如 fputs(\"abc\", fp) 一次调用就能写入三个字符，足以否定「只能写一个」。"
+    },
+    {
+      "topic": "标识符",
+      "prompt": "在C语言字符集中，包含有全部26个英文大写字母和对应的小写字母。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-46",
+      "revision": 1,
+      "source": "期末练习 · 判断第 46 题",
+      "explanation": "C 的基本字符集包含 A 到 Z 和 a 到 z。大小写有区别，例如变量 A 和 a 可以同时存在。"
+    },
+    {
+      "topic": "预处理",
+      "prompt": "一个C语言程序能够包含多个用户头文件。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-47",
+      "revision": 1,
+      "source": "期末练习 · 判断第 47 题",
+      "explanation": "每个 #include 引入一个文件。连续写两条 #include 就能引入两个不同的用户头文件。"
+    },
+    {
+      "topic": "变量定义",
+      "prompt": "在定义一个变量时，不能给它赋初值。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-48",
+      "revision": 1,
+      "source": "期末练习 · 判断第 48 题",
+      "explanation": "例如 int a = 5; 在定义 a 的同时就把初值设为 5。一个合法反例就能排除「不能」。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "函数调用格式中的参数表被称为实参表。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-49",
+      "revision": 1,
+      "source": "期末练习 · 判断第 49 题",
+      "explanation": "调用时传递的实际参数为实参。",
+      "tip": "定义时写形参，调用时传实参。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "关系表达式(x!=0)的等价表达式为(!x)。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-50",
+      "revision": 1,
+      "source": "期末练习 · 判断第 50 题",
+      "explanation": "当 x=0 时，x!=0 为0（假），!x 为1（真），不等价。实际上 (x!=0) 等价于 !!x 或x?1:0，而 !x 相反。",
+      "tip": "0 为假，其余为真，负数也算真。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "函数定义格式中的参数表被称为形参表。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-51",
+      "revision": 1,
+      "source": "期末练习 · 判断第 51 题",
+      "explanation": "定义中的参数为形参（形式参数）。",
+      "tip": "定义时写形参，调用时传实参。"
+    },
+    {
+      "topic": "数组",
+      "prompt": "在一维数组的定义语句中，数组名后带有一对圆括号。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-52",
+      "revision": 1,
+      "source": "期末练习 · 判断第 52 题",
+      "explanation": "数组名后跟方括号 []，如 int a[10];。圆括号用于函数。"
+    },
+    {
+      "topic": "文件操作",
+      "prompt": "按课程中对文本流的分类，默认的标准输入和标准输出均属于字符文件。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-53",
+      "revision": 1,
+      "source": "期末练习 · 判断第 53 题",
+      "explanation": "标准输入输出（键盘、屏幕）默认为文本流（字符文件）。"
+    },
+    {
+      "topic": "字符串",
+      "prompt": "在C语言中，在定义一个字符数组时，不能利用一个字符串进行初始化。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-54",
+      "revision": 1,
+      "source": "期末练习 · 判断第 54 题",
+      "explanation": "可以用字符串初始化，如 char s[] = \"hello\";。"
+    },
+    {
+      "topic": "指针",
+      "prompt": "假定一个数据对象为int*类型，则指向该对象的指针类型为int**。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-55",
+      "revision": 1,
+      "source": "期末练习 · 判断第 55 题",
+      "explanation": "指向 int* 的指针就是 int**。",
+      "tip": "每个变量单独数星号。一个 * 是一级指针，两个 * 是二级指针。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "在一个函数定义中，参数表中的参数说明项之间是采用逗号分开的。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-56",
+      "revision": 1,
+      "source": "期末练习 · 判断第 56 题",
+      "explanation": "形参列表用逗号分隔，如 int f(int a, int b)。",
+      "tip": "形参之间用逗号，函数原型末尾用分号。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "在一个函数定义中，函数体是一条复合语句。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-57",
+      "revision": 1,
+      "source": "期末练习 · 判断第 57 题",
+      "explanation": "函数体由花括号 {} 括起来的复合语句构成，可以包含多条语句。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "在一个函数定义中，函数体是一条简单语句。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-58",
+      "revision": 1,
+      "source": "期末练习 · 判断第 58 题",
+      "explanation": "即使函数内只有一条语句，外层也要有花括号。int f(void){return 1;} 中整个花括号块才是函数体。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "函数被调用执行中，形参变量的初值由调用该函数时对应的实参值给定。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-59",
+      "revision": 1,
+      "source": "期末练习 · 判断第 59 题",
+      "explanation": "实参传递给形参，形参获得实参的副本（值传递）。",
+      "tip": "定义时写形参，调用时传实参。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "函数调用参数表中的每个实参可以是表达式。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-60",
+      "revision": 1,
+      "source": "期末练习 · 判断第 60 题",
+      "explanation": "实参可以是常量、变量、函数调用、算术表达式等。",
+      "tip": "定义时写形参，调用时传实参。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "函数调用参数表中的每个实参只能是常量或变量。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-61",
+      "revision": 1,
+      "source": "期末练习 · 判断第 61 题",
+      "explanation": "举一个反例就能排除。调用 f(x+1) 时传入的 x+1 是表达式，不是单个常量或变量。",
+      "tip": "定义时写形参，调用时传实参。"
+    },
+    {
+      "topic": "文件操作",
+      "prompt": "C语言中的数据文件包括字符文件和字节文件这两种不同的存储类型。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-62",
+      "revision": 1,
+      "source": "期末练习 · 判断第 62 题",
+      "explanation": "通常分为文本文件（字符文件）和二进制文件（字节文件）。"
+    },
+    {
+      "topic": "文件操作",
+      "prompt": "按常见的带扩展名文件命名方式，文件主名与扩展名之间用圆点分开。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-63",
+      "revision": 1,
+      "source": "期末练习 · 判断第 63 题",
+      "explanation": "如 data.txt，主名 data，扩展名 txt。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "在一个函数定义中，参数表中的参数说明项之间是采用分号分开的。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-64",
+      "revision": 1,
+      "source": "期末练习 · 判断第 64 题",
+      "explanation": "看函数原型 int f(int a, int b);，两个形参之间用逗号，分号只在这条声明结束时出现。",
+      "tip": "形参之间用逗号，函数原型末尾用分号。"
+    },
+    {
+      "topic": "文件操作",
+      "prompt": "在数据文件打开方式字符串中，加号(+)具有确定的含义，代表既允许读也允许写的打开方式。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-65",
+      "revision": 1,
+      "source": "期末练习 · 判断第 65 题",
+      "explanation": "如\"r+\"（读写）、\"w+\"（读写，清空文件）、\"a+\"（读写，追加）。",
+      "tip": "r 读，w 清空后写，a 末尾追加，加 + 表示读写。"
+    },
+    {
+      "topic": "文件操作",
+      "prompt": "每次只能从文本文件中读取一个字符，不能一次读取一行字符串。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-66",
+      "revision": 1,
+      "source": "期末练习 · 判断第 66 题",
+      "explanation": "可用 fgets 一次读取一行字符串。"
+    },
+    {
+      "topic": "文件操作",
+      "prompt": "在C语言中，系统函数fseek()用来移动数据文件中的文件位置指针。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-67",
+      "revision": 1,
+      "source": "期末练习 · 判断第 67 题",
+      "explanation": "fseek 接收文件流、偏移量和起点。例如 fseek(fp, 0, SEEK_SET) 把位置移回文件开头。",
+      "tip": "fseek 要知道操作哪个流、偏移多少、从哪里算。"
+    },
+    {
+      "topic": "字符串",
+      "prompt": "在C语言程序中，存储字符串的方法是只使用字符指针。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-68",
+      "revision": 1,
+      "source": "期末练习 · 判断第 68 题",
+      "explanation": "也可使用字符数组，如 char str[10];。"
+    },
+    {
+      "topic": "指针",
+      "prompt": "在定义指针变量的语句\"int *p,**pp;\"中，p和pp具有不同的指针类型。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-69",
+      "revision": 1,
+      "source": "期末练习 · 判断第 69 题",
+      "explanation": "p 是 int*，pp 是 int**，类型不同。",
+      "tip": "每个变量单独数星号。一个 * 是一级指针，两个 * 是二级指针。"
+    },
+    {
+      "topic": "数组",
+      "prompt": "假定a是一维数组，则a+i的值与&a[i]的值相等。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-70",
+      "revision": 1,
+      "source": "期末练习 · 判断第 70 题",
+      "explanation": "a+i 是首地址加 i 个元素，&a[i] 是第 i 个元素的地址，两者数值相等。"
+    },
+    {
+      "topic": "格式化输出",
+      "prompt": "在执行\"printf(\"%8.2f\",x);\" 语句时，其输出的x的值所占用的显示宽度将大于等于8个字符位置。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-71",
+      "revision": 1,
+      "source": "期末练习 · 判断第 71 题",
+      "explanation": "%8.2f 总宽度至少为8，不足则左补空格，等于或超过则按实际宽度。",
+      "tip": "格式中的宽度是最小宽度，超出时不会截断整数。"
+    },
+    {
+      "topic": "格式化输入",
+      "prompt": "利用scanf()函数从键盘输入数据时，需要在参数表的开始位置使用相应的格式字符串。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-72",
+      "revision": 1,
+      "source": "期末练习 · 判断第 72 题",
+      "explanation": "scanf 的第一个参数是格式字符串，后面是地址列表。",
+      "tip": "%d 对应十进制整数，%f 常用于浮点数。",
+      "pitfall": "用 scanf 读入普通数值变量时要传地址。"
+    },
+    {
+      "topic": "格式化输入",
+      "prompt": "在利用scanf()函数从键盘输入数据时，不需要使用格式字符串来规定输入数据的类型。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-73",
+      "revision": 1,
+      "source": "期末练习 · 判断第 73 题",
+      "explanation": "格式字符串指定了输入数据的类型（如 %d、%f）。",
+      "tip": "%d 对应十进制整数，%f 常用于浮点数。",
+      "pitfall": "用 scanf 读入普通数值变量时要传地址。"
+    },
+    {
+      "topic": "格式化输入",
+      "prompt": "在\"scanf(\"%d %d\",&x,&y);\"语句所使用的格式字符串中，包含有2个格式符。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-74",
+      "revision": 1,
+      "source": "期末练习 · 判断第 74 题",
+      "explanation": "数百分号引出的转换说明。两个 %d 分别对应 &x 和 &y，中间的空格不是第三个格式符。"
+    },
+    {
+      "topic": "字符串",
+      "prompt": "在 char s2[5]=\"abcd\"; 中，数组长度足够容纳这个字符串。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-75",
+      "revision": 1,
+      "source": "期末练习 · 判断第 75 题",
+      "explanation": "字符串 \"abcd\" 需要5个字符（包括 \\0），数组长度5刚好。",
+      "tip": "strlen 不数末尾的 \\0，分配空间时要多留一格。"
+    },
+    {
+      "topic": "字符串",
+      "prompt": "字符串函数strlen()的返回值类型为整数。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-76",
+      "revision": 1,
+      "source": "期末练习 · 判断第 76 题",
+      "explanation": "strlen 要返回字符的个数，返回类型为 size_t，是无符号整数类型。不要把它和返回字符指针的 strcpy 混淆。"
+    },
+    {
+      "topic": "指针",
+      "prompt": "在定义语句序列\"int x=3;const int *p=&x;\"中，p所指对象为x,并且可以通过p修改x的值。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-77",
+      "revision": 1,
+      "source": "期末练习 · 判断第 77 题",
+      "explanation": "const int *p 中 const 修饰所指的 int，所以不能写 *p=4。x 本身是普通变量，仍可写 x=4。",
+      "tip": "const int *p 限制通过 p 改值，int *const p 限制 p 改指向。"
+    },
+    {
+      "topic": "类型别名",
+      "prompt": "在语句\"typedef int *inPointer;\"中，把标识符inPointer定义为int*的指针变量。",
+      "kind": "judge",
+      "answer": false,
+      "id": "j-78",
+      "revision": 1,
+      "source": "期末练习 · 判断第 78 题",
+      "explanation": "typedef 定义的是类型别名，inPointer 是类型名，不是变量。",
+      "tip": "typedef 给类型起别名。再用这个名字声明变量，才有具体对象。"
+    },
+    {
+      "topic": "指针",
+      "prompt": "已知\"int a[3][5];int(*p)[5]=a;\",则进行p++运算是允许的。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-79",
+      "revision": 1,
+      "source": "期末练习 · 判断第 79 题",
+      "explanation": "p 是指向具有5个整数的数组的指针，p++ 使 p 指向下一行（跨过5个整数），合法。"
+    },
+    {
+      "topic": "文件操作",
+      "prompt": "按课程中的常见命名约定，普通文件需要主名，扩展名可省略。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-80",
+      "revision": 1,
+      "source": "期末练习 · 判断第 80 题",
+      "explanation": "文件名通常由主名和可选的扩展名组成，如 file 或 file.txt。"
+    },
+    {
+      "topic": "文件操作",
+      "prompt": "C语言系统中提供一个用来描述文件属性的类型标识符为FILE。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-81",
+      "revision": 1,
+      "source": "期末练习 · 判断第 81 题",
+      "explanation": "遇到 FILE *fp 就想到文件流。FILE 是 stdio.h 提供的类型，用来记录管理文件流所需的信息。"
+    },
+    {
+      "topic": "文件操作",
+      "prompt": "在 Windows 常见的文本模式下，读到连续的回车和换行时，会把它们转换为一个换行符。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-82",
+      "revision": 1,
+      "source": "期末练习 · 判断第 82 题",
+      "explanation": "在文本模式下，Windows 的 \\r\\n 会被转换为 \\n，即忽略 \\r。Linux 下无此转换。"
+    },
+    {
+      "topic": "文件操作",
+      "prompt": "在数据文件打开方式字符串中，字符r、w和a具有确定的含义，分别代表读、写和追加方式。",
+      "kind": "judge",
+      "answer": true,
+      "id": "j-83",
+      "revision": 1,
+      "source": "期末练习 · 判断第 83 题",
+      "explanation": "\"r\" 只读，\"w\" 只写（清空），\"a\" 追加。",
+      "tip": "r 读，w 清空后写，a 末尾追加，加 + 表示读写。"
+    },
+    {
+      "topic": "基本语法",
+      "prompt": "在 C 语言中，每条复合语句的结束标记字符为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "]"
+        },
+        {
+          "id": "b",
+          "text": ")"
+        },
+        {
+          "id": "c",
+          "text": ">"
+        },
+        {
+          "id": "d",
+          "text": "}"
+        }
+      ],
+      "answerId": "d",
+      "id": "m1-01",
+      "revision": 1,
+      "source": "模拟卷一 · 单选第 1 题",
+      "explanation": "复合语句（代码块）是用花括号 {} 括起来的一组语句。右花括号 } 表示复合语句的结束。注意：复合语句结束后不需要加分号（除非在特定上下文如结构体定义后）。"
+    },
+    {
+      "topic": "注释",
+      "prompt": "在 C99 及之后的 C 语言中，单行或行尾注释的标记符为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "*/"
+        },
+        {
+          "id": "b",
+          "text": "/*"
+        },
+        {
+          "id": "c",
+          "text": "//"
+        },
+        {
+          "id": "d",
+          "text": "**"
+        }
+      ],
+      "answerId": "c",
+      "id": "m1-02",
+      "revision": 1,
+      "source": "模拟卷一 · 单选第 2 题",
+      "explanation": "C99 标准引入了 // 单行注释，从 // 开始到行尾的所有内容均为注释。传统 C 仅支持 /**/ 多行注释。",
+      "tip": "// 管到行尾，/* 和 */ 成对出现。"
+    },
+    {
+      "topic": "基本语法",
+      "prompt": "下面哪一组全部属于 C 语言空白符？",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "空格、制表符、回车"
+        },
+        {
+          "id": "b",
+          "text": "空格、制表符、逗号"
+        },
+        {
+          "id": "c",
+          "text": "空格、回车、分号"
+        },
+        {
+          "id": "d",
+          "text": "冒号、制表符、回车"
+        }
+      ],
+      "answerId": "a",
+      "id": "m1-03",
+      "revision": 1,
+      "source": "模拟卷一 · 单选第 3 题",
+      "explanation": "找只起分隔作用的字符。空格、制表、换行和回车都是空白符，逗号、分号和冒号则属于标点。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "C 语言程序中的基本功能模块为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "表达式"
+        },
+        {
+          "id": "b",
+          "text": "标识符"
+        },
+        {
+          "id": "c",
+          "text": "语句"
+        },
+        {
+          "id": "d",
+          "text": "函数"
+        }
+      ],
+      "answerId": "d",
+      "id": "m1-04",
+      "revision": 1,
+      "source": "模拟卷一 · 单选第 4 题",
+      "explanation": "C 程序由若干个函数组成，其中 main 函数是程序入口。函数可以调用其他函数，实现了模块化编程。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "下列运算符中优先级最高的是（++ 按前置理解）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "&&"
+        },
+        {
+          "id": "b",
+          "text": "[]"
+        },
+        {
+          "id": "c",
+          "text": "++"
+        },
+        {
+          "id": "d",
+          "text": "/"
+        }
+      ],
+      "answerId": "b",
+      "id": "m1-05",
+      "revision": 1,
+      "source": "模拟卷一 · 单选第 5 题",
+      "explanation": "先判断 ++ 的位置。下标 [] 属于后缀运算，先于前置 ++、除法和逻辑与。若是后置 ++，它和 [] 同级。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "整数表达式 x<=10 的逻辑否定为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "x>=10"
+        },
+        {
+          "id": "b",
+          "text": "x>10"
+        },
+        {
+          "id": "c",
+          "text": "x!=10"
+        },
+        {
+          "id": "d",
+          "text": "x>0"
+        }
+      ],
+      "answerId": "b",
+      "id": "m1-06",
+      "revision": 1,
+      "source": "模拟卷一 · 单选第 6 题",
+      "explanation": "x<=10 已包含 10，剩下的只有大于 10 的数。代入 10 就能排除 x>=10。",
+      "tip": "否定 > 得 <=，否定 <= 得 >。",
+      "pitfall": "记得用等号成立的值检验边界。"
+    },
+    {
+      "topic": "循环结构",
+      "prompt": "每次先判断循环条件，再执行循环体的语句为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "for 和 do"
+        },
+        {
+          "id": "b",
+          "text": "for 和 while"
+        },
+        {
+          "id": "c",
+          "text": "while 和 do"
+        },
+        {
+          "id": "d",
+          "text": "switch 和 break"
+        }
+      ],
+      "answerId": "b",
+      "id": "m1-07",
+      "revision": 1,
+      "source": "模拟卷一 · 单选第 7 题",
+      "explanation": "for 和 while 都是“入口判断型”循环，先判断条件，条件为真才执行循环体。do-while 是“出口判断型”，先执行一次循环体再判断。switch 和 break 不是循环语句。",
+      "tip": "do 先做再问，while 和 for 先问再做。"
+    },
+    {
+      "topic": "数组",
+      "prompt": "下列二维数组中，a[1][1] 被初始化为（　）。",
+      "code": "int a[3][4]={{3,5,6},{2,8},{7}};",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "8"
+        },
+        {
+          "id": "d",
+          "text": "7"
+        }
+      ],
+      "answerId": "c",
+      "id": "m1-08",
+      "revision": 1,
+      "source": "模拟卷一 · 单选第 8 题",
+      "explanation": "两个下标都从 0 开始。a[1] 是第二行 {2,8,0,0}，再取下标 1 就是 8。",
+      "tip": "下标从 0 数，先行后列。"
+    },
+    {
+      "topic": "作用域",
+      "prompt": "以下函数定义中，表示函数外部链接的关键字为（　）。",
+      "code": "extern char* f1(char* x){return x;}",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "extern"
+        },
+        {
+          "id": "b",
+          "text": "char*"
+        },
+        {
+          "id": "c",
+          "text": "char"
+        },
+        {
+          "id": "d",
+          "text": "int"
+        }
+      ],
+      "answerId": "a",
+      "id": "m1-09",
+      "revision": 1,
+      "source": "模拟卷一 · 单选第 9 题",
+      "explanation": "extern 是存储类说明符，表示该函数具有外部链接（可以在其他文件中引用）。对于函数，省略 extern 时默认也是 extern。该函数的返回类型和参数类型均为char*，int 无关。"
+    },
+    {
+      "topic": "循环结构",
+      "prompt": "若 n 为 10，内层循环体 S 的执行总次数为（　）。",
+      "code": "for(i=1; i<n; i++)\n    for(j=1; j<=i; j++) S;",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "n*n"
+        },
+        {
+          "id": "b",
+          "text": "(n+1)/2"
+        },
+        {
+          "id": "c",
+          "text": "n(n-1)/2"
+        },
+        {
+          "id": "d",
+          "text": "n(n+1)/2"
+        }
+      ],
+      "answerId": "c",
+      "id": "m1-10",
+      "revision": 1,
+      "source": "模拟卷一 · 单选第 10 题",
+      "explanation": "外层 i 从 1 取到 9，内层每次执行 i 遍。把 1 到 9 相加是 45，对应 n(n−1)/2。",
+      "tip": "外层逐次代值，分别数内层次数，最后相加。"
+    },
+    {
+      "topic": "进制转换",
+      "prompt": "十进制数 25 表示成符合 C 语言规则的八进制数为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "031"
+        },
+        {
+          "id": "b",
+          "text": "31"
+        },
+        {
+          "id": "c",
+          "text": "0x31"
+        },
+        {
+          "id": "d",
+          "text": "025"
+        }
+      ],
+      "answerId": "a",
+      "id": "m1-11",
+      "revision": 1,
+      "source": "模拟卷一 · 单选第 11 题",
+      "explanation": "先把 25 除以 8，商 3 余 1，所以八进制数位是 31。C 用前导 0 标记八进制，写成 031。",
+      "tip": "0x 开头看十六进制，前导 0 后全是 0 到 7 时看八进制。"
+    },
+    {
+      "topic": "作用域",
+      "prompt": "按课程的作用域分类，以下哪项不属于标识符的作用域？",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "全局"
+        },
+        {
+          "id": "b",
+          "text": "语句"
+        },
+        {
+          "id": "c",
+          "text": "文件"
+        },
+        {
+          "id": "d",
+          "text": "局部"
+        }
+      ],
+      "answerId": "b",
+      "id": "m1-12",
+      "revision": 1,
+      "source": "模拟卷一 · 单选第 12 题",
+      "explanation": "C 中常见的是块、文件、函数和函数原型作用域。for 里声明的变量归入块作用域，没有另设「语句作用域」。"
+    },
+    {
+      "topic": "数据类型",
+      "prompt": "一个 8 位补码有符号字符类型的值域为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "-128 到 127"
+        },
+        {
+          "id": "b",
+          "text": "0 到 255"
+        },
+        {
+          "id": "c",
+          "text": "-127 到 255"
+        },
+        {
+          "id": "d",
+          "text": "1 到 255"
+        }
+      ],
+      "answerId": "a",
+      "id": "m1-13",
+      "revision": 1,
+      "source": "模拟卷一 · 单选第 13 题",
+      "explanation": "8 位补码有 256 种取值，负数多一个。最小值为 −2⁷，最大值为 2⁷−1，即 −128 到 127。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "逗号表达式 (10,20,30) 的值为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "10"
+        },
+        {
+          "id": "b",
+          "text": "20"
+        },
+        {
+          "id": "c",
+          "text": "30"
+        },
+        {
+          "id": "d",
+          "text": "60"
+        }
+      ],
+      "answerId": "c",
+      "id": "m1-14",
+      "revision": 1,
+      "source": "模拟卷一 · 单选第 14 题",
+      "explanation": "逗号运算符从左到右依次计算每个子表达式，整个表达式的值为最后一个子表达式的值。所以(10,20,30) 的值为 30。"
+    },
+    {
+      "topic": "预处理",
+      "prompt": "用 #define 定义值为 100 的 ABC，正确格式为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "#define ABC=100"
+        },
+        {
+          "id": "b",
+          "text": "#define ABC==100"
+        },
+        {
+          "id": "c",
+          "text": "#define ABC 100"
+        },
+        {
+          "id": "d",
+          "text": "#define ABC;100"
+        }
+      ],
+      "answerId": "c",
+      "id": "m1-15",
+      "revision": 1,
+      "source": "模拟卷一 · 单选第 15 题",
+      "explanation": "宏定义格式：#define 标识符 替换列表，没有等号，没有分号。预处理器会将源代码中的ABC 替换为 100。"
+    },
+    {
+      "topic": "枚举类型",
+      "prompt": "以下定义中 ac 的值为（　）。",
+      "code": "enum RA {ab,ac,ad,ae};",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "1"
+        },
+        {
+          "id": "d",
+          "text": "0"
+        }
+      ],
+      "answerId": "c",
+      "id": "m1-16",
+      "revision": 1,
+      "source": "模拟卷一 · 单选第 16 题",
+      "explanation": "枚举常量默认从 0 开始递增。ab=0, ac=1, ad=2, ae=3。",
+      "tip": "枚举首项默认是 0，指定某一项后，下一项从它加 1。"
+    },
+    {
+      "topic": "循环结构",
+      "prompt": "执行下列代码后，s 的值为（　）。",
+      "code": "int n=5, s=0;\nwhile(n-->0) s+=n;",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "15"
+        },
+        {
+          "id": "b",
+          "text": "14"
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "10"
+        }
+      ],
+      "answerId": "d",
+      "id": "m1-17",
+      "revision": 1,
+      "source": "模拟卷一 · 单选第 17 题",
+      "explanation": "把 n-->0 拆成 n-- > 0。比较时用旧值，进入循环体时 n 已减 1，所以加的是 4+3+2+1+0=10。",
+      "tip": "先看自减写在条件里还是循环体里。",
+      "pitfall": "若改为 while(n>0) s+=n--;，第一次加的是 5，结果变为 15。"
+    },
+    {
+      "topic": "字符串",
+      "prompt": "字符串常量的起止标记符是（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "单引号"
+        },
+        {
+          "id": "b",
+          "text": "双引号"
+        },
+        {
+          "id": "c",
+          "text": "中括号"
+        },
+        {
+          "id": "d",
+          "text": "尖括号"
+        }
+      ],
+      "answerId": "b",
+      "id": "m1-18",
+      "revision": 1,
+      "source": "模拟卷一 · 单选第 18 题",
+      "explanation": "字符串常量用双引号 \" \" 括起来，如 \"hello\"。单引号用于字符常量，如 'a'。",
+      "tip": "单引号围字符，双引号围字符串。"
+    },
+    {
+      "topic": "标识符",
+      "prompt": "C 语言中保留字有专门含义和作用，不能用作一般标识符。",
+      "kind": "judge",
+      "answer": true,
+      "id": "m1j-01",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 1 题",
+      "explanation": "保留字（关键字）如 int、if、while 等有特定语法含义，不能用作变量名、函数名等标识符。",
+      "tip": "标识符不能用关键字，也不能以数字开头。"
+    },
+    {
+      "topic": "预处理",
+      "prompt": "使用 #include 命令只能包含头文件，不能包含其他任何文件。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m1j-02",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 2 题",
+      "explanation": "#include 可以包含任何文本文件，编译器会将其内容插入到该位置。但通常只用于包含头文件（.h），也可以包含 .c 文件（不推荐）。"
+    },
+    {
+      "topic": "变量定义",
+      "prompt": "在一条变量定义语句中，可以同时定义不同基本类型的变量。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m1j-03",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 3 题",
+      "explanation": "看声明最前面的基本类型。int a,b; 共用 int，不能把 float b 直接接在逗号后面。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "表达式 x=x+y 可以表示成复合赋值表达式 x+=y。",
+      "kind": "judge",
+      "answer": true,
+      "id": "m1j-04",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 4 题",
+      "explanation": "复合赋值 x += y 等价于 x = x + y。其他复合赋值：-=、*=、/=、%=、<<=、>>=、&=、|=、^=。",
+      "tip": "先把 x += y 读成「把 x 加上 y 的结果存回 x」。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "若 x=5，y=10，则 x<=y 的逻辑值为假。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m1j-05",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 5 题",
+      "explanation": "5 <= 10 为真。C 语言中逻辑真用非零值表示（通常为 1），假为 0。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "表达式 x=x-1 与后缀表达式 x-- 的表达式值相同。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m1j-06",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 6 题",
+      "explanation": "令 x=5，x-- 产生旧值 5，x=x−1 产生新值 4。两者执行完都让 x 变为 4，但表达式值不同。",
+      "tip": "前置先改后用，后置先用原值再改。",
+      "pitfall": "分清表达式的值和执行后变量的值。"
+    },
+    {
+      "topic": "数组",
+      "prompt": "在普通一维数组的定义语句中，数组名前为元素类型关键字。",
+      "kind": "judge",
+      "answer": true,
+      "id": "m1j-07",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 7 题",
+      "explanation": "例如 int a[5];，数组名 a 前面是元素类型 int。也可以是 typedef 定义的类型名。"
+    },
+    {
+      "topic": "格式化输出",
+      "prompt": "以下语句的格式字符串包含 3 个格式符。",
+      "code": "printf(\"%d - %d = %d\",x,y,x-y);",
+      "kind": "judge",
+      "answer": true,
+      "id": "m1j-08",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 8 题",
+      "explanation": "三个 %d 格式符，分别对应输出 x、y、x-y 的值。"
+    },
+    {
+      "topic": "编译与链接",
+      "prompt": "按课程的上机操作流程，编译生成目标文件后是链接操作。",
+      "kind": "judge",
+      "answer": true,
+      "id": "m1j-09",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 9 题",
+      "explanation": "编译阶段将源文件转换为目标文件（.obj 或 .o），然后连接（链接）阶段将目标文件与库文件合并生成可执行文件。",
+      "tip": "编译产生目标文件，链接得到可执行文件。"
+    },
+    {
+      "topic": "指针",
+      "prompt": "以下数组 a 中元素的类型为字符型。",
+      "code": "char* a[8];",
+      "kind": "judge",
+      "answer": false,
+      "id": "m1j-10",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 10 题",
+      "explanation": "char*a[8] 定义了一个包含 8 个元素的数组，每个元素是 char* 类型（指向字符的指针），而不是字符型。",
+      "tip": "先读 a[8] 确定是数组，再读 char * 确定元素类型。"
+    },
+    {
+      "topic": "数组",
+      "prompt": "若 int 占 4 字节，以下数组 a 所占的存储空间为 96 字节。",
+      "code": "typedef int CC[4][6];\nCC a;",
+      "kind": "judge",
+      "answer": true,
+      "id": "m1j-11",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 11 题",
+      "explanation": "typedef int CC[4][6]; 将 CC定义为 4 行 6 列的 int 数组类型。CC a;定义了一个这样的数组，元素个数4×6=24，每个int 通常占4 字节（假设32/64 位环境），总字节24×4=96。"
+    },
+    {
+      "topic": "字符串",
+      "prompt": "对于长度为 n 的 C 字符串，存储它的字符数组所需的最小长度为 n。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m1j-12",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 12 题",
+      "explanation": "字符串以空字符'\\0'结尾，所以字符数组长度至少为 n+1。例如字符串\"abc\"长度 3，数组至少需要 4 个元素。",
+      "tip": "strlen 不数末尾的 \\0，分配空间时要多留一格。"
+    },
+    {
+      "topic": "指针",
+      "prompt": "以下定义中各指针的初始化类型正确。",
+      "code": "int x=3,*p=&x,**pp=&p;",
+      "kind": "judge",
+      "answer": true,
+      "id": "m1j-13",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 13 题",
+      "explanation": "定义整型x，指针 p 指向x（p 存储 x 的地址），二级指针 pp 指向p（pp 存储p 的地址）。语法正确。",
+      "tip": "每个变量单独数星号。一个 * 是一级指针，两个 * 是二级指针。"
+    },
+    {
+      "topic": "结构体",
+      "prompt": "结构成员访问运算符 . 和 -> 的左边均为结构变量。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m1j-14",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 14 题",
+      "explanation": "点运算符 . 左边必须是结构体变量（或联合体变量）；箭头运算符 -> 左边必须是指向结构体（或联合体）的指针。",
+      "tip": "结构体变量用点，结构体指针用箭头。"
+    },
+    {
+      "topic": "文件操作",
+      "prompt": "在 Windows 常见的文本模式下，向字符文件输出一个换行符时，只会写入回车符或换行符中的一个。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m1j-15",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 15 题",
+      "explanation": "文本模式下，换行的外部表示与平台有关。Windows 上可能写出回车和换行两个字符，所以不能断言只输出其中一个。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "整数表达式 (x>3 && x<10) 的逻辑否定为 (x<=3 || x>=10)。",
+      "kind": "judge",
+      "answer": true,
+      "id": "m1j-16",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 16 题",
+      "explanation": " 互换。",
+      "tip": "整体取反时，各条件分别取反，&& 与 "
+    },
+    {
+      "topic": "数组",
+      "prompt": "数组名在普通表达式中可当作指向首元素的固定地址使用，不能直接修改数组名的值。",
+      "kind": "judge",
+      "answer": true,
+      "id": "m1j-17",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 17 题",
+      "explanation": "数组名通常转换为指向首元素的指针，但不能给数组名重新赋值。注意数组本身不是指针变量。",
+      "tip": "数组名不能自增，指向数组元素的指针变量可以在合法范围内移动。"
+    },
+    {
+      "topic": "数组",
+      "prompt": "在一维数组的定义语句中，可以给数组中每个元素赋初值。",
+      "kind": "judge",
+      "answer": true,
+      "id": "m1j-18",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 18 题",
+      "explanation": "可以在定义时用初始化列表为每个元素赋初值，如 int a[3] = {1,2,3};。也可以只给部分元素赋初值，剩余元素自动初始化为 0。"
+    },
+    {
+      "topic": "文件操作",
+      "prompt": "在文件打开方式字符串中，r 代表写文件方式，w 代表读文件方式。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m1j-20",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 20 题",
+      "explanation": "\"r\" 表示只读（read），\"w\" 表示只写（write）。若文件不存在，\"r\" 模式打开失败，\"w\" 模式会创建新文件（或清空已有文件）。",
+      "tip": "r 读，w 清空后写，a 末尾追加，加 + 表示读写。"
+    },
+    {
+      "topic": "格式化输入",
+      "prompt": "执行以下语句时，输入的两个整数之间必须用分号隔开。",
+      "code": "scanf(\"%d %d\",&x,&y);",
+      "kind": "judge",
+      "answer": false,
+      "id": "m1j-21",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 21 题",
+      "explanation": "格式字符串中的空格表示跳过任意空白字符（空格、制表符、换行等）。因此两个整数之间应该用空白符（如空格、回车）分隔，而不是分号。若输入分号，scanf 将匹配失败。"
+    },
+    {
+      "topic": "注释",
+      "prompt": "一条注释语句的最后必须使用分号结束。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m1j-22",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 22 题",
+      "explanation": "注释不是语句，不需要分号。注释在预处理阶段被删除，替换为空格。C 语言中，注释的结束标记是 */（对于多行注释）或行尾（对于单行注释）。",
+      "tip": "// 管到行尾，/* 和 */ 成对出现。"
+    },
+    {
+      "topic": "数据类型",
+      "prompt": "常数 3.26e4 是双精度定点数。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m1j-23",
+      "revision": 1,
+      "source": "模拟卷一 · 判断第 23 题",
+      "explanation": "e4 表示乘以 10 的四次方。出现 e 就是指数形式的浮点常量，没写 f 或 L 后缀时类型为 double。"
+    },
+    {
+      "topic": "循环结构",
+      "prompt": "执行下列代码后，s 的值为（　）。",
+      "code": "int n=5, s=0;\ndo s+=n--; while(n>0);",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "15"
+        },
+        {
+          "id": "b",
+          "text": "14"
+        },
+        {
+          "id": "c",
+          "text": "13"
+        },
+        {
+          "id": "d",
+          "text": "12"
+        }
+      ],
+      "answerId": "a",
+      "id": "m2-01",
+      "revision": 1,
+      "source": "模拟卷二 · 单选第 1 题",
+      "explanation": "do 先执行，再判断。s+=n-- 先加旧值，再让 n 减 1，所以 5+4+3+2+1=15。",
+      "tip": "n-- 先贡献当前值，再减 1。",
+      "pitfall": "若改为 while(n-- > 0) s+=n;，第一次加的是 4，结果为 10。"
+    },
+    {
+      "topic": "数据类型",
+      "prompt": "实数 340.25 对应的规格化浮点数为（采用一位非零整数位）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "340.25"
+        },
+        {
+          "id": "b",
+          "text": "34.025e1"
+        },
+        {
+          "id": "c",
+          "text": "3.4025e2"
+        },
+        {
+          "id": "d",
+          "text": "0.34025e3"
+        }
+      ],
+      "answerId": "c",
+      "id": "m2-02",
+      "revision": 1,
+      "source": "模拟卷二 · 单选第 2 题",
+      "explanation": "规格化浮点数要求整数部分为 1~9（十进制），即小数点前只有一位非零数字。340.25 = 3.4025 × 10²，写作 3.4025e2。"
+    },
+    {
+      "topic": "函数",
+      "prompt": "函数头依次包括函数类型、函数名和（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "表达式"
+        },
+        {
+          "id": "b",
+          "text": "语句"
+        },
+        {
+          "id": "c",
+          "text": "函数体"
+        },
+        {
+          "id": "d",
+          "text": "参数表"
+        }
+      ],
+      "answerId": "d",
+      "id": "m2-03",
+      "revision": 1,
+      "source": "模拟卷二 · 单选第 3 题",
+      "explanation": "函数定义格式：返回类型 函数名(参数列表){ 函数体 }。函数头包含返回类型、函数名和参数表（括号内的部分）。",
+      "tip": "先找到函数名，左边看返回类型，右边看形参。"
+    },
+    {
+      "topic": "循环结构",
+      "prompt": "设 n 为非负整数，循环体 S 被执行的次数为（　）。",
+      "code": "for(i=0; i<n; i++) S;",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "n-1"
+        },
+        {
+          "id": "c",
+          "text": "n"
+        },
+        {
+          "id": "d",
+          "text": "n+1"
+        }
+      ],
+      "answerId": "c",
+      "id": "m2-04",
+      "revision": 1,
+      "source": "模拟卷二 · 单选第 4 题",
+      "explanation": "循环变量 i 从 0 开始，每次递增 1，条件 i<n，当 i=n 时退出。因此循环体执行 n 次（i=0,1,...,n-1）。",
+      "tip": "写出初值、步长和第一个不满足条件的值。",
+      "pitfall": "遇到 break 立即退出，不再执行本轮末尾的更新。"
+    },
+    {
+      "topic": "进制转换",
+      "prompt": "数值常量 0x62 的表示方式为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "十进制"
+        },
+        {
+          "id": "b",
+          "text": "八进制"
+        },
+        {
+          "id": "c",
+          "text": "十六进制"
+        },
+        {
+          "id": "d",
+          "text": "二进制"
+        }
+      ],
+      "answerId": "c",
+      "id": "m2-05",
+      "revision": 1,
+      "source": "模拟卷二 · 单选第 5 题",
+      "explanation": "前缀0x或0X表示十六进制常量。0x62等于十进制 98。",
+      "tip": "0x 开头看十六进制，前导 0 后全是 0 到 7 时看八进制。"
+    },
+    {
+      "topic": "格式化输入",
+      "prompt": "用于从键盘上为变量输入值的标准输入函数是（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "printf()"
+        },
+        {
+          "id": "b",
+          "text": "print()"
+        },
+        {
+          "id": "c",
+          "text": "scanf()"
+        },
+        {
+          "id": "d",
+          "text": "output()"
+        }
+      ],
+      "answerId": "c",
+      "id": "m2-06",
+      "revision": 1,
+      "source": "模拟卷二 · 单选第 6 题",
+      "explanation": "scanf是标准输入函数，从键盘读取数据。printf 是输出。print 和 output 不是 C 标准函数。",
+      "tip": "printf 输出，scanf 输入，两者的声明都在 stdio.h。"
+    },
+    {
+      "topic": "循环结构",
+      "prompt": "C 语言中的循环类语句有三条，它们是（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "for, if, while"
+        },
+        {
+          "id": "b",
+          "text": "for, while, do"
+        },
+        {
+          "id": "c",
+          "text": "while, do, switch"
+        },
+        {
+          "id": "d",
+          "text": "for, break, do"
+        }
+      ],
+      "answerId": "b",
+      "id": "m2-07",
+      "revision": 1,
+      "source": "模拟卷二 · 单选第 7 题",
+      "explanation": "循环语句：for、while、do-while。if 是选择语句，switch 是多分支选择，break是跳转语句。",
+      "tip": "if、switch 管选择，for、while、do 管循环，break、continue 等负责跳转。"
+    },
+    {
+      "topic": "循环结构",
+      "prompt": "循环体 S 被执行的次数为（　）。",
+      "code": "for(i=1; i<10; i+=2) S;",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "10"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "5"
+        }
+      ],
+      "answerId": "d",
+      "id": "m2-08",
+      "revision": 1,
+      "source": "模拟卷二 · 单选第 8 题",
+      "explanation": "i 从 1 开始，每次+2，条件 i<10：i=1,3,5,7,9 → 共5 次。i=11 时退出。",
+      "tip": "写出初值、步长和第一个不满足条件的值。",
+      "pitfall": "遇到 break 立即退出，不再执行本轮末尾的更新。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "按课程分类，用于比较的关系运算符（含相等与不等）总数为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "answerId": "d",
+      "id": "m2-09",
+      "revision": 1,
+      "source": "模拟卷二 · 单选第 9 题",
+      "explanation": "把相反的运算配对就好记了。< 与 >=、> 与 <=、== 与 !=，共三对六个。"
+    },
+    {
+      "topic": "格式化输出",
+      "prompt": "在 printf() 的格式字符串中使用 %5d 时，规定的最小输出宽度为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "answerId": "a",
+      "id": "m2-10",
+      "revision": 1,
+      "source": "模拟卷二 · 单选第 10 题",
+      "explanation": "%5d 表示输出整数至少占5 个字符宽度，右对齐，不足则左侧补空格。",
+      "tip": "格式中的宽度是最小宽度，超出时不会截断整数。"
+    },
+    {
+      "topic": "数学函数",
+      "prompt": "函数 pow(4,3) 的值为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "64.0"
+        },
+        {
+          "id": "b",
+          "text": "12.0"
+        },
+        {
+          "id": "c",
+          "text": "27"
+        },
+        {
+          "id": "d",
+          "text": "56"
+        }
+      ],
+      "answerId": "a",
+      "id": "m2-11",
+      "revision": 1,
+      "source": "模拟卷二 · 单选第 11 题",
+      "explanation": "pow(x,y)计算 x 的y 次方，返回double类型。4³=64，但以浮点数形式返回，所以为 64.0。",
+      "tip": "sqrt 开平方，pow 求幂，返回值看函数声明。"
+    },
+    {
+      "topic": "数据类型",
+      "prompt": "char 类型的长度为多少字节？",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        }
+      ],
+      "answerId": "a",
+      "id": "m2-12",
+      "revision": 1,
+      "source": "模拟卷二 · 单选第 12 题",
+      "explanation": "C 标准规定 sizeof(char) == 1，无论底层多少位（通常8 位）。"
+    },
+    {
+      "topic": "转义字符",
+      "prompt": "字符串 \"Its\\40\\n\" 的长度为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "7"
+        },
+        {
+          "id": "d",
+          "text": "8"
+        }
+      ],
+      "answerId": "a",
+      "id": "m2-13",
+      "revision": 1,
+      "source": "模拟卷二 · 单选第 13 题",
+      "explanation": "把转义序列看成一个字符。I、t、s 是 3 个，\\40 是一个八进制转义，\\n 是一个换行，共 5 个。结尾的 \\0 不计入长度。",
+      "tip": "strlen 不数末尾的 \\0，分配空间时要多留一格。"
+    },
+    {
+      "topic": "枚举类型",
+      "prompt": "以下定义中 ad 的值为（　）。",
+      "code": "enum RB {ab,ac=3,ad,ae};",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "answerId": "b",
+      "id": "m2-14",
+      "revision": 1,
+      "source": "模拟卷二 · 单选第 14 题",
+      "explanation": "枚举常量默认从0 开始递增。ab=0，ac=3 显式赋值，则 ad 自动为 ac+1=4，ae=5。",
+      "tip": "枚举首项默认是 0，指定某一项后，下一项从它加 1。"
+    },
+    {
+      "topic": "分支结构",
+      "prompt": "执行以下代码后，x 的值为（　）。",
+      "code": "int x=-10;\nif(x) x++; else x--;",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "-11"
+        },
+        {
+          "id": "b",
+          "text": "-9"
+        },
+        {
+          "id": "c",
+          "text": "-10"
+        },
+        {
+          "id": "d",
+          "text": "0"
+        }
+      ],
+      "answerId": "b",
+      "id": "m2-15",
+      "revision": 1,
+      "source": "模拟卷二 · 单选第 15 题",
+      "explanation": "x = -10，在 C 中非 0 为真，所以条件 if(x) 为真，执行 x++ → x 变为 -9。",
+      "tip": "0 为假，其余为真，负数也算真。"
+    },
+    {
+      "topic": "循环结构",
+      "prompt": "执行以下代码后，i 的值为（　）。",
+      "code": "int i, n=10;\nfor(i=0; i<n; i++)\n    if(i>n/2) break;",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "7"
+        }
+      ],
+      "answerId": "b",
+      "id": "m2-16",
+      "revision": 1,
+      "source": "模拟卷二 · 单选第 16 题",
+      "explanation": "n/2 是 5。条件是严格大于，i=5 时还不退出，第一次满足的是 6，break 后不再执行 i++。",
+      "tip": "写出初值、步长和第一个不满足条件的值。",
+      "pitfall": "遇到 break 立即退出，不再执行本轮末尾的更新。"
+    },
+    {
+      "id": "m2-17",
+      "revision": 1,
+      "topic": "循环结构",
+      "prompt": "执行下列代码后，s 的值是多少？",
+      "source": "模拟卷二 · 单选第 17 题",
+      "explanation": "先看自减的位置。while 只比较 n，s+=n-- 先加旧值再自减，依次加 5、4、3、2、1 得 15。若自减写到条件里，结果就不同了。",
+      "code": "int n = 5, s = 0;\nwhile (n > 0) s += n--;",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "15"
+        },
+        {
+          "id": "b",
+          "text": "14"
+        },
+        {
+          "id": "c",
+          "text": "13"
+        },
+        {
+          "id": "d",
+          "text": "12"
+        }
+      ],
+      "answerId": "a",
+      "tip": "n-- 先贡献当前值，再减 1。",
+      "pitfall": "若改为 while(n-- > 0) s+=n;，第一次加的是 4，结果为 10。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "假定 x 是逻辑量，(x && !x) 和 (x || !x) 的值分别为（　）。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 和 1"
+        },
+        {
+          "id": "b",
+          "text": "0 和 0"
+        },
+        {
+          "id": "c",
+          "text": "0 和 1"
+        },
+        {
+          "id": "d",
+          "text": "1 和 0"
+        }
+      ],
+      "answerId": "c",
+      "id": "m2-18",
+      "revision": 1,
+      "source": "模拟卷二 · 单选第 18 题",
+      "explanation": "x 和 !x 的真假永远相反。逻辑与要求都真，所以是 0；逻辑或只要一个真，所以是 1。",
+      "tip": "与要全真，或怕全假，非把真假翻转。"
+    },
+    {
+      "topic": "文件操作",
+      "prompt": "C 语言系统提供的文件类型标识符 FILE 与系统头文件 stdio.h 无关。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m2j-01",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 1 题",
+      "explanation": "FILE 类型定义在 stdio.h 中，使用文件操作必须包含该头文件。"
+    },
+    {
+      "topic": "数组",
+      "prompt": "假定 a 是一维数组，普通表达式中的 a 和 &a[0] 的值相等。",
+      "kind": "judge",
+      "answer": true,
+      "id": "m2j-02",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 2 题",
+      "explanation": "数组名在表达式中转换为指向首元素的指针，&a[0] 也是首元素地址，两者数值相等。"
+    },
+    {
+      "topic": "文件操作",
+      "prompt": "打开数据文件的函数 fopen() 只带一个字符串参数，用来指定文件名。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m2j-03",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 3 题",
+      "explanation": "fopen有两个参数：文件名（字符串）和打开模式（字符串）。题目说“一个字符串参数”错误。",
+      "tip": "fopen(文件名, 打开方式)，一个说明打开谁，一个说明怎么开。"
+    },
+    {
+      "topic": "数学函数",
+      "prompt": "已知 x=-25，则 abs(x) 的值为 25。",
+      "kind": "judge",
+      "answer": true,
+      "id": "m2j-04",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 4 题",
+      "explanation": "abs 返回整数的绝对值，需包含 <stdlib.h>。abs(-25)=25。"
+    },
+    {
+      "topic": "数据类型",
+      "prompt": "按本题的课程用语，常数 3.26 是用定点形式书写的双精度数。",
+      "kind": "judge",
+      "answer": true,
+      "id": "m2j-05",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 5 题",
+      "explanation": "看写法和类型两个维度。3.26 没有指数部分，课件称为定点形式；它在 C 语言中的实际类型是 double，属于浮点类型。",
+      "tip": "小数常量无后缀通常为 double，后缀 f 指定 float。"
+    },
+    {
+      "topic": "编译与链接",
+      "prompt": "按课程的上机操作流程，编译之前需要输入和编辑源程序。",
+      "kind": "judge",
+      "answer": true,
+      "id": "m2j-06",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 6 题",
+      "explanation": "先编写源代码（编辑），再编译、连接、运行。",
+      "tip": "编译产生目标文件，链接得到可执行文件。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "逻辑表达式 (a>b || b==5) 的相反表达式为 (a>b && b==5)。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m2j-07",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 7 题",
+      "explanation": " 互换。",
+      "tip": "整体取反时，各条件分别取反，&& 与 "
+    },
+    {
+      "topic": "字符与常量",
+      "prompt": "用 const 定义局部只读整型对象时，可以先不初始化，随后再用普通赋值给它设值。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m2j-08",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 8 题",
+      "explanation": "const 限制后续赋值。需要特定初值时应写 const int n=3;，不能先声明再写 n=3;。"
+    },
+    {
+      "topic": "预处理",
+      "prompt": "按课程推荐的标准库用法，调用系统函数前应使用 #include 包含相应的系统头文件。",
+      "kind": "judge",
+      "answer": true,
+      "id": "m2j-09",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 9 题",
+      "explanation": "头文件提供函数声明，编译器据此检查参数与返回类型。用 printf、scanf 就包含 stdio.h，用 pow 就包含 math.h。"
+    },
+    {
+      "topic": "文件操作",
+      "prompt": "磁盘数据文件的文件主名和扩展名都是必需的，不可省略。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m2j-10",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 10 题",
+      "explanation": "文件名可以没有扩展名，例如 Makefile。扩展名不是必需的。"
+    },
+    {
+      "topic": "类型别名",
+      "prompt": "以下语句定义了一个名为 BB、含 10 个元素的一维字符数组变量。",
+      "code": "typedef char BB[10];",
+      "kind": "judge",
+      "answer": false,
+      "id": "m2j-11",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 11 题",
+      "explanation": "typedef 这里只给长度为 10 的字符数组类型取名 BB。之后还要写 BB arr;，才真正定义了数组变量 arr。",
+      "tip": "typedef 给类型起别名。再用这个名字声明变量，才有具体对象。"
+    },
+    {
+      "topic": "类型别名",
+      "prompt": "以下语句把标识符 inPointer 定义为 int* 类型的别名。",
+      "code": "typedef int* inPointer;",
+      "kind": "judge",
+      "answer": true,
+      "id": "m2j-12",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 12 题",
+      "explanation": "inPointer 成为指向 int 的指针类型别名。inPointer p; 等价于 int *p;。",
+      "tip": "typedef 给类型起别名。再用这个名字声明变量，才有具体对象。"
+    },
+    {
+      "topic": "数据类型",
+      "prompt": "常数 3.26f 是单精度浮点数。",
+      "kind": "judge",
+      "answer": true,
+      "id": "m2j-13",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 13 题",
+      "explanation": "看末尾的 f，它指定 float（单精度）。不带后缀的 3.26 才是 double。原卷答案表标错，按解析订正为正确。",
+      "tip": "小数常量无后缀通常为 double，后缀 f 指定 float。"
+    },
+    {
+      "topic": "循环结构",
+      "prompt": "for 循环语句中的循环体至少被执行一次。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m2j-14",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 14 题",
+      "explanation": "for 循环先判断条件，条件为假时循环体一次也不执行。do-while 才至少一次。",
+      "tip": "do 先做再问，while 和 for 先问再做。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "C 语言中的运算符按操作数个数有单目、双目和三目之分。",
+      "kind": "judge",
+      "answer": true,
+      "id": "m2j-15",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 15 题",
+      "explanation": "单目（如 ++、!）、双目（如 +、&&）、三目（条件运算符 ?:）。"
+    },
+    {
+      "topic": "编译与链接",
+      "prompt": "一个 C 语言程序只能包含一个程序源文件。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m2j-16",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 16 题",
+      "explanation": "C 程序可以由多个源文件组成，通过 #include 或分别编译再链接。"
+    },
+    {
+      "topic": "文件操作",
+      "prompt": "移动文件位置指针的函数 fseek() 仅带有一个文件流参数。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m2j-17",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 17 题",
+      "explanation": "fseek 除了需要文件流，还需要偏移量和参照位置。例如 fseek(fp, 0, SEEK_SET) 有三个参数。",
+      "tip": "fseek 要知道操作哪个流、偏移多少、从哪里算。"
+    },
+    {
+      "topic": "标识符",
+      "prompt": "在 C 语言字符集中，一个英文大写字母和它的小写字母被视为不同的字符。",
+      "kind": "judge",
+      "answer": true,
+      "id": "m2j-18",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 18 题",
+      "explanation": "C 语言区分大小写，A 和 a 是不同字符，在ASCII 码表中分别为 65 和97。"
+    },
+    {
+      "topic": "字符串",
+      "prompt": "调用字符串函数 strcpy() 时只需要带一个参数。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m2j-19",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 19 题",
+      "explanation": "记住 strcpy(目标, 来源)。要知道从哪里复制、复制到哪里，共需要两个参数。"
+    },
+    {
+      "topic": "格式化输出",
+      "prompt": "执行以下语句时，输出 s=abc 后换行。",
+      "code": "printf(\"s=%s\\n\",\"abc\");",
+      "kind": "judge",
+      "answer": true,
+      "id": "m2j-20",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 20 题",
+      "explanation": "格式字符串输出 s= 然后字符串 abc，然后换行。输出 s=abc（换行在屏幕上显示新行）。"
+    },
+    {
+      "topic": "变量定义",
+      "prompt": "一条变量定义语句中只能定义一个变量。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m2j-21",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 21 题",
+      "explanation": "可以定义多个同类型变量，如 int a,b,c;。"
+    },
+    {
+      "topic": "运算符",
+      "prompt": "假定 y=10，表达式 ++y*3 的值为 30。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m2j-22",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 22 题",
+      "explanation": "先执行 ++y，y 从 10 变为 11，再用新值计算 11 × 3 = 33。若写成 y++ * 3，表达式的值才是 30。",
+      "tip": "前置先改后用，后置先用原值再改。",
+      "pitfall": "分清表达式的值和执行后变量的值。"
+    },
+    {
+      "topic": "编译与链接",
+      "prompt": "源文件被翻译成目标文件后，注释语句仍作为程序语句存在于目标代码中。",
+      "kind": "judge",
+      "answer": false,
+      "id": "m2j-23",
+      "revision": 1,
+      "source": "模拟卷二 · 判断第 23 题",
+      "explanation": "预处理会把注释替换为空白。编译器不把注释翻译成可执行指令。"
+    }
+  ]
+}

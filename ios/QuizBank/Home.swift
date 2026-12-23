@@ -19,7 +19,7 @@ struct HomeView: View {
                         Label("已同步", systemImage: "checkmark.icloud").font(.subheadline.bold()).foregroundStyle(Color.brand)
                     }
                 }
-                if let round = study.round, !round.completed {
+                if let round = study.recent {
                     hero(round.bank, title: round.title, done: round.finishedCount, total: round.questions.count,
                          button: round.finishedCount == round.questions.count ? "查看结果" : "继续第 \(round.finishedCount + 1) 题") {
                         study.resume()
@@ -37,7 +37,7 @@ struct HomeView: View {
                                     Text(bank.title).bold()
                                     let count = bank.questions.filter { study.progress(bank, $0)?.revision == $0.revision }.count
                                     let extra = bank.passages.isEmpty ? "" : " · \(bank.passages.count) 篇阅读"
-                                    Text(count == 0 ? "\(bank.questions.count) 题\(extra)" : "已练 \(count) / \(bank.questions.count) 题").detail()
+                                    Text(count == 0 ? "\(bank.questions.count) 题\(extra)" : "已答 \(count) / \(bank.questions.count) 题").detail()
                                 }
                                 Spacer()
                                 Image(systemName: "chevron.right").detail()
@@ -46,10 +46,10 @@ struct HomeView: View {
                         .accessibilityIdentifier("bank-" + bank.id)
                     }
                 }
-                if study.round?.completed != false, let bank = library.banks.first(where: { !$0.collections.isEmpty }),
-                   let group = bank.collections.first {
+                if study.recent == nil, let bank = library.banks.first(where: { !$0.collections.isEmpty }),
+                   let group = bank.collections.first, study.rounds[.collection(bank.id, group.id)] == nil {
                     hero(bank, title: group.title, done: 0, total: group.questionIds.count, button: "开始练习") {
-                        study.start(bank, group.title, bank.ordered(group.questionIds))
+                        study.start(bank, group.title, bank.ordered(group.questionIds), key: .collection(bank.id, group.id))
                     }
                 }
                 VStack(alignment: .leading, spacing: 12) {
@@ -82,7 +82,7 @@ struct HomeView: View {
                     HStack(spacing: 8) {
                         Text(bank.title)
                         Text("/").opacity(0.65)
-                        Text(study.round?.completed == false ? "上次练习" : "推荐")
+                        Text(study.recent != nil ? "上次练习" : "推荐")
                     }.font(.subheadline).foregroundStyle(Color.foam)
                     Text(title).font(.title.bold()).accessibilityAddTraits(.isHeader)
                     Text("已完成 \(done) / \(total) 题").font(.subheadline)
@@ -110,15 +110,15 @@ struct SubjectView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     SectionCard(title: "选择题集") {
                         ForEach(bank.collections) { group in
-                            row(bank, group.title, bank.ordered(group.questionIds))
+                            row(bank, group.title, bank.ordered(group.questionIds), key: .collection(bank.id, group.id))
                             Divider()
                         }
-                        row(bank, "全部题目", bank.questions).accessibilityIdentifier("all-questions")
+                        row(bank, "全部题目", bank.questions, key: .all(bank.id)).accessibilityIdentifier("all-questions")
                     }
                     SectionCard(title: "专项练习") {
                         ForEach(bank.topics, id: \.self) { topic in
                             if topic != bank.topics.first { Divider() }
-                            row(bank, topic, bank.questions.filter { $0.topic == topic })
+                            row(bank, topic, bank.questions.filter { $0.topic == topic }, key: .topic(bank.id, topic))
                                 .accessibilityIdentifier("topic-" + topic)
                         }
                     }
@@ -129,12 +129,25 @@ struct SubjectView: View {
         }
     }
 
-    private func row(_ bank: Bank, _ title: String, _ questions: [Question]) -> some View {
-        Button { study.start(bank, title, questions) } label: {
+    private func row(_ bank: Bank, _ title: String, _ questions: [Question], key: PracticeKey) -> some View {
+        let saved = study.rounds[key]
+        return Button {
+            if let saved, !saved.completed {
+                study.resume(saved)
+            } else {
+                study.start(bank, title, questions, key: key)
+            }
+        } label: {
             HStack {
                 Text(title).bold()
                 Spacer()
-                Text("\(questions.count) 题").detail()
+                if let saved, !saved.completed {
+                    let action = saved.finishedCount == saved.questions.count ? "查看结果" : "继续"
+                    Text("\(saved.finishedCount) / \(saved.questions.count) · \(action)")
+                        .font(.subheadline.bold()).monospacedDigit().foregroundStyle(Color.brand)
+                } else {
+                    Text(saved == nil ? "\(questions.count) 题" : "\(questions.count) 题 · 再练").detail()
+                }
                 Image(systemName: "chevron.right").detail()
             }.frame(minHeight: 44).contentShape(Rectangle())
         }

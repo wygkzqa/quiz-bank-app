@@ -69,6 +69,11 @@ struct Bank: Identifiable, Codable {
     let questions: [Question]
     let passages: [Passage]
     let collections: [Group]
+    let glossary: [String: String]?
+
+    func annotated(_ question: Question) -> Question {
+        questions.first { $0.id == question.id && $0.revision == question.revision } ?? question
+    }
 
     var topics: [String] { Set(questions.map(\.topic)).sorted() }
 
@@ -105,6 +110,7 @@ struct Question: Identifiable, Codable {
     let kind: Kind
     let revision: Int
     let code, passageId, explanation, reference, answerId: String?
+    let translation, evidence, evidenceTranslation, tip, pitfall: String?
     let answer: Bool?
     let options: [Option]?
 
@@ -178,11 +184,18 @@ final class Library {
     }
 
     private func fetch(_ path: String, session: URLSession) async throws -> Data {
-        guard let url = URL(string: "https://raw.githubusercontent.com/\(repository)/main/\(path)") else {
-            throw URLError(.badURL)
+        guard let raw = URL(string: "https://raw.githubusercontent.com/\(repository)/main/\(path)"),
+              let api = URL(string: "https://api.github.com/repos/\(repository)/contents/\(path)?ref=main")
+        else { throw URLError(.badURL) }
+        let data: Data
+        let response: URLResponse
+        do {
+            (data, response) = try await session.data(for: URLRequest(url: raw, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 12))
+        } catch let error as URLError where [.secureConnectionFailed, .cannotFindHost, .cannotConnectToHost, .timedOut, .networkConnectionLost].contains(error.code) {
+            var request = URLRequest(url: api, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+            request.setValue("application/vnd.github.raw+json", forHTTPHeaderField: "Accept")
+            (data, response) = try await session.data(for: request)
         }
-        let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
-        let (data, response) = try await session.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
         return data
     }

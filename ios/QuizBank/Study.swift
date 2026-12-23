@@ -57,6 +57,13 @@ final class ProgressRecord {
     }
 }
 
+enum PracticeKey: Codable, Hashable {
+    case all(String)
+    case collection(String, String)
+    case topic(String, String)
+    case temporary
+}
+
 struct Round: Codable, Identifiable {
     let id: UUID
     let bank: Bank
@@ -66,6 +73,23 @@ struct Round: Codable, Identifiable {
     var answers: [String: String] = [:]
     // 旧版的练习快照没有这个字段。
     var revealedIDs: Set<String>?
+
+    var practiceKey: PracticeKey?
+    var updatedAt: Date?
+
+    var key: PracticeKey {
+        if let practiceKey { return practiceKey }
+        // 旧版没有分组标识。核对顺序，避免把单题重练认成整个专项。
+        let ids = questions.map(\.id)
+        if title == "全部题目", ids == bank.questions.map(\.id) { return .all(bank.id) }
+        if let group = bank.collections.first(where: { $0.title == title && $0.questionIds == ids }) {
+            return .collection(bank.id, group.id)
+        }
+        if !ids.isEmpty, ids == bank.questions.filter({ $0.topic == title }).map(\.id) {
+            return .topic(bank.id, title)
+        }
+        return .temporary
+    }
 
     var current: Question? { index < questions.count ? questions[index] : nil }
     var finishedCount: Int { answers.count + (revealedIDs?.count ?? 0) }
@@ -84,7 +108,15 @@ final class SavedRound {
 final class Study {
     private let container: ModelContainer
     private var context: ModelContext { container.mainContext }
-    private var saved: SavedRound?
+    private var saved: [PracticeKey: SavedRound] = [:]
+    private(set) var rounds: [PracticeKey: Round] = [:]
+
+    var recent: Round? {
+        rounds.values.filter { !$0.completed }.max {
+            ($0.updatedAt ?? .distantPast) < ($1.updatedAt ?? .distantPast)
+        }
+    }
+
     private var records: [String: ProgressRecord] = [:]
     private(set) var round: Round?
     var presenting = false
@@ -94,8 +126,12 @@ final class Study {
         self.container = container
         context.autosaveEnabled = false
         for mark in try context.fetch(FetchDescriptor<ProgressRecord>()) { records[mark.key] = mark }
-        saved = try context.fetch(FetchDescriptor<SavedRound>()).first
-        if let saved { round = try JSONDecoder().decode(Round.self, from: saved.data) }
+        for item in try context.fetch(FetchDescriptor<SavedRound>()) {
+            let value = try JSONDecoder().decode(Round.self, from: item.data)
+            saved[value.key] = item
+            rounds[value.key] = value
+        }
+        round = recent
     }
 
     func progress(_ bank: Bank, _ q: Question) -> ProgressRecord? { records[bank.id + "/" + q.id] }
@@ -118,9 +154,9 @@ final class Study {
         save()
     }
 
-    func start(_ bank: Bank, _ title: String, _ questions: [Question]) {
+    func start(_ bank: Bank, _ title: String, _ questions: [Question], key: PracticeKey = .temporary) {
         guard !questions.isEmpty else { return }
-        let next = Round(id: UUID(), bank: bank, title: title, questions: questions)
+        let next = Round(id: UUID(), bank: bank, title: title, questions: questions, practiceKey: key)
         save(next)
         presenting = round?.id == next.id
     }
@@ -147,26 +183,34 @@ final class Study {
         save(next)
     }
 
-    func resume() {
-        if round?.hasFeedback == true { advance() }
-        presenting = round != nil
+    func resume(_ target: Round? = nil) {
+        guard var next = target ?? recent else { return }
+        if next.hasFeedback { next.index += 1 }
+        save(next)
+        presenting = error == nil
     }
 
     private func save(_ next: Round? = nil) {
         do {
-            var snapshot = saved
-            if let next {
-                let data = try JSONEncoder().encode(next)
-                if let saved { saved.data = data }
-                else {
-                    let item = SavedRound(data: data)
-                    context.insert(item)
-                    snapshot = item
-                }
+            guard var next else {
+                try context.save()
+                return
+            }
+            next.updatedAt = Date()
+            let key = next.key
+            let data = try JSONEncoder().encode(next)
+            let item: SavedRound
+            if let existing = saved[key] {
+                item = existing
+                item.data = data
+            } else {
+                item = SavedRound(data: data)
+                context.insert(item)
             }
             try context.save()
-            saved = snapshot
-            if let next { round = next }
+            saved[key] = item
+            rounds[key] = next
+            round = next
         } catch {
             context.rollback()
             records = records.filter { $0.value.modelContext != nil }
