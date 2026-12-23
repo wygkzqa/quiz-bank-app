@@ -66,6 +66,12 @@ def validate(bank):
         missing = sorted(w for w in words if not glossary.get(w, "").strip())
         if missing:
             raise ValueError(f"缺少单词释义 {missing}")
+        phonetics = bank.get("phonetics", {})
+        missing = sorted(w for w in glossary if not phonetics.get(w, "").strip())
+        if missing:
+            raise ValueError(f"缺少美式音标 {missing}")
+        if not bank.get("phoneticsLicense", "").strip():
+            raise ValueError("缺少音标数据的许可说明")
 
 
 for path in sorted((root / "banks").glob("*.json")):

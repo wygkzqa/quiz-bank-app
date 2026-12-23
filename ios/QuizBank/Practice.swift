@@ -1,10 +1,11 @@
+import AVFoundation
 import SwiftUI
 
 struct PracticeView: View {
     @Environment(Study.self) private var study
     @Environment(Library.self) private var library
     @State private var revealed = false
-    @State private var optionWords: [String] = []
+    @State private var optionWords: [Substring] = []
 
     var body: some View {
         if let round = study.round {
@@ -66,6 +67,7 @@ struct PracticeView: View {
             .sheet(isPresented: Binding(get: { !optionWords.isEmpty }, set: { if !$0 { optionWords = [] } })) {
                 Definitions(words: optionWords, glossary: bank.glossary ?? [:])
             }
+            .environment(\.phonetics, bank.phonetics ?? [:])
         }
     }
 
@@ -205,7 +207,7 @@ struct PracticeView: View {
             row
         } else if q.kind == .choice, let glossary, option.text.contains(where: \.isLetter) {
             let showWords = {
-                optionWords = wordRanges(in: option.text, glossary: glossary).map { String(option.text[$0]) }
+                optionWords = wordRanges(in: option.text, glossary: glossary).map { option.text[$0] }
             }
             row
                 .gesture(LongPressGesture().exclusively(before: TapGesture()).onEnded { gesture in
@@ -324,10 +326,16 @@ private struct PassagePaging: ViewModifier {
     }
 }
 
+private extension EnvironmentValues {
+    @Entry var phonetics: [String: String] = [:]
+}
+
 private struct Definitions: View {
-    let words: [String]
+    let words: [Substring]
     let glossary: [String: String]
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.phonetics) private var phonetics
+    @State private var speaker = WordSpeaker()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -339,17 +347,111 @@ private struct Definitions: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     ForEach(words.indices, id: \.self) { index in
-                        let word = words[index]
+                        let word = String(words[index])
                         if index > 0 { Divider() }
-                        Text(word).font(words.count == 1 ? .title.bold() : .headline)
+                        let ipa = pronunciation(of: words[index], phonetics: phonetics)
+                        HStack(spacing: 12) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(word).font(words.count == 1 ? .title.bold() : .headline)
+                                if let ipa {
+                                    Text("美  /\(ipa)/").font(.body).foregroundStyle(Color.note)
+                                }
+                            }
+                            Spacer(minLength: 0)
+                            let playing = speaker.playing == index
+                            Button { speaker.pronounce(word, ipa: ipa, index: index) } label: {
+                                Image(systemName: playing ? "waveform" : "speaker.wave.2.fill")
+                                    .font(.title3).foregroundStyle(playing ? Color.white : Color.brand)
+                                    .frame(width: 44, height: 44)
+                                    .background(playing ? Color.brand : Color.foam, in: Circle())
+                            }
+                            .accessibilityLabel("朗读 \(word)")
+                            .accessibilityValue(playing ? "正在朗读" : "")
+                            .accessibilityIdentifier("pronounce-\(index)")
+                        }
                         Text(glossary[word.lowercased()] ?? "").font(.title3)
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }
         }
         .padding(20).foregroundStyle(Color.ink)
-        .presentationDetents(words.count == 1 ? [.height(220), .medium] : [.medium, .large])
+        .presentationDetents(words.count == 1 ? [.height(244), .medium, .large] : [.medium, .large])
         .presentationDragIndicator(.visible)
+        .onDisappear { speaker.stop() }
+        .alert("暂时无法朗读", isPresented: $speaker.failed) {
+            Button("好") {}
+        } message: {
+            Text("请检查音频输出和系统的美式英语语音。")
+        }
+    }
+}
+
+@MainActor @Observable
+private final class WordSpeaker: NSObject, AVSpeechSynthesizerDelegate {
+    private let synthesizer = AVSpeechSynthesizer()
+    private let session = AVAudioSession.sharedInstance()
+    private var current: ObjectIdentifier?
+    private var requestedIndex = 0
+    private(set) var playing: Int?
+    var failed = false
+
+    func pronounce(_ word: String, ipa: String?, index: Int) {
+        guard let voice = AVSpeechSynthesisVoice(language: "en-US") else {
+            failed = true
+            return
+        }
+        do {
+            try session.setCategory(.playback, mode: .default, options: .mixWithOthers)
+            try session.setActive(true)
+        } catch {
+            failed = true
+            return
+        }
+        let text = NSMutableAttributedString(string: word)
+        if let ipa {
+            // 系统美式英语语音会把长音符当成额外的元音，显示时仍保留完整音标。
+            let pronunciation = ipa.replacingOccurrences(of: "ː", with: "")
+            text.addAttribute(NSAttributedString.Key(AVSpeechSynthesisIPANotationAttribute),
+                              value: pronunciation, range: NSRange(location: 0, length: text.length))
+        }
+        let utterance = AVSpeechUtterance(attributedString: text)
+        utterance.voice = voice
+        utterance.rate = 0.47
+        current = ObjectIdentifier(utterance)
+        requestedIndex = index
+        playing = nil
+        synthesizer.delegate = self
+        synthesizer.stopSpeaking(at: .immediate)
+        synthesizer.speak(utterance)
+    }
+
+    func stop() {
+        guard current != nil else { return }
+        current = nil
+        playing = nil
+        synthesizer.stopSpeaking(at: .immediate)
+        try? session.setActive(false)
+    }
+
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
+        let id = ObjectIdentifier(utterance)
+        Task { @MainActor in
+            if id == current { playing = requestedIndex }
+        }
+    }
+
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        finished(ObjectIdentifier(utterance))
+    }
+
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        finished(ObjectIdentifier(utterance))
+    }
+
+    private nonisolated func finished(_ id: ObjectIdentifier) {
+        Task { @MainActor in
+            if id == current { stop() }
+        }
     }
 }
 
@@ -374,7 +476,7 @@ private struct WordText: View {
 
     private struct Selection: Identifiable {
         let id: Int
-        let word: String
+        let word: Substring
     }
 
     var body: some View {
@@ -384,7 +486,7 @@ private struct WordText: View {
                 .environment(\.openURL, OpenURLAction { url in
                     guard url.scheme == "quizword", let index = Int(url.lastPathComponent),
                           ranges.indices.contains(index) else { return .discarded }
-                    selection = Selection(id: index, word: String(text[ranges[index]]))
+                    selection = Selection(id: index, word: text[ranges[index]])
                     return .handled
                 })
                 .sheet(item: $selection) { item in

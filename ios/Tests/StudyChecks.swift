@@ -22,6 +22,14 @@ struct StudyChecks {
             if bank.id == "english3" {
                 precondition(bank.questions.allSatisfy { ($0.translation ?? $0.reference)?.isEmpty == false })
                 precondition(bank.glossary?["pollution"] == "污染")
+                precondition(bank.phonetics?["pollution"] == "pəˈluːʃən")
+                precondition(bank.phonetics?["US"] != bank.phonetics?["us"])
+                precondition(bank.glossary!.keys.allSatisfy { bank.phonetics?[$0]?.isEmpty == false })
+                let sample = "to read, can be read".split(separator: " ")
+                precondition(pronunciation(of: sample[1].dropLast(), phonetics: bank.phonetics!) == "ɹiːd")
+                precondition(pronunciation(of: sample[4], phonetics: bank.phonetics!) == "ɹɛd")
+                precondition(pronunciation(of: "I used to".split(separator: " ")[1], phonetics: bank.phonetics!) == "juːst")
+                precondition(pronunciation(of: "used paper".split(separator: " ")[0], phonetics: bank.phonetics!) == "juːzd")
                 let old = try JSONDecoder().decode(Bank.self, from: Data(contentsOf: base.appending(path: "banks/english3-v1.json")))
                 let topic = "词汇语法"
                 let questions = old.questions.filter { $0.topic == topic }

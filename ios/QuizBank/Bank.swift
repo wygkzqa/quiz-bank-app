@@ -70,6 +70,7 @@ struct Bank: Identifiable, Codable {
     let passages: [Passage]
     let collections: [Group]
     let glossary: [String: String]?
+    let phonetics: [String: String]?
 
     func annotated(_ question: Question) -> Question {
         questions.first { $0.id == question.id && $0.revision == question.revision } ?? question
@@ -99,6 +100,16 @@ struct Bank: Identifiable, Codable {
         }
         return result
     }
+}
+
+// 使用原文切片区分同形词，例如 to read 与 be read。
+func pronunciation(of word: Substring, phonetics: [String: String]) -> String? {
+    let key = word.lowercased()
+    let before = word.base[..<word.startIndex].reversed().drop(while: \.isWhitespace).prefix(while: \.isLetter)
+    let after = word.base[word.endIndex...].drop(while: \.isWhitespace).prefix(while: \.isLetter)
+    if let ipa = phonetics["\(String(before.reversed()).lowercased()) [\(key)]"] { return ipa }
+    if let ipa = phonetics["[\(key)] \(after.lowercased())"] { return ipa }
+    return phonetics[String(word)] ?? phonetics[key]
 }
 
 struct Question: Identifiable, Codable {
