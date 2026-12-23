@@ -1,0 +1,238 @@
+{
+  "title": "C 语言程序设计",
+  "schemaVersion": 1,
+  "id": "c",
+  "version": 1,
+  "passages": [],
+  "collections": [],
+  "questions": [
+    {
+      "id": "m2-17",
+      "revision": 1,
+      "topic": "循环结构",
+      "prompt": "执行下列代码后，s 的值是多少？",
+      "source": "模拟卷二 · 单选第 17 题",
+      "explanation": "每轮先把 n 加到 s 上，再将 n 减 1。依次累加 5、4、3、2、1，结果为 15。",
+      "code": "int n = 5, s = 0;\nwhile (n > 0) s += n--;",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "15"
+        },
+        {
+          "id": "b",
+          "text": "14"
+        },
+        {
+          "id": "c",
+          "text": "13"
+        },
+        {
+          "id": "d",
+          "text": "12"
+        }
+      ],
+      "answerId": "a"
+    },
+    {
+      "id": "s-02",
+      "revision": 1,
+      "topic": "分支结构",
+      "prompt": "C 语言中的选择语句有两条，它们是（　）。",
+      "source": "期末练习 · 单选第 2 题",
+      "explanation": "if 和 switch 可以独立构成选择语句。else 和 case 需要搭配使用。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "if 和 switch"
+        },
+        {
+          "id": "b",
+          "text": "if 和 else"
+        },
+        {
+          "id": "c",
+          "text": "switch 和 case"
+        },
+        {
+          "id": "d",
+          "text": "else 和 case"
+        }
+      ],
+      "answerId": "a"
+    },
+    {
+      "id": "s-09",
+      "revision": 1,
+      "topic": "数学函数",
+      "prompt": "函数 sqrt(9) 的值为（　）。",
+      "source": "期末练习 · 单选第 9 题",
+      "explanation": "sqrt 返回平方根，9 的非负平方根是 3。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "3.0"
+        },
+        {
+          "id": "b",
+          "text": "81.0"
+        },
+        {
+          "id": "c",
+          "text": "18.0"
+        },
+        {
+          "id": "d",
+          "text": "9.0"
+        }
+      ],
+      "answerId": "a"
+    },
+    {
+      "id": "s-10",
+      "revision": 1,
+      "topic": "转义字符",
+      "prompt": "在 C 语言中，表示换行的转义字符为（　）。",
+      "source": "期末练习 · 单选第 10 题",
+      "explanation": "\\n 表示换行，\\r 表示回车，\\f 表示换页。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "\\f"
+        },
+        {
+          "id": "b",
+          "text": "\\r"
+        },
+        {
+          "id": "c",
+          "text": "\\n"
+        },
+        {
+          "id": "d",
+          "text": "\\m"
+        }
+      ],
+      "answerId": "c"
+    },
+    {
+      "id": "s-11",
+      "revision": 1,
+      "topic": "字符串",
+      "prompt": "字符串 \"a+b=12\\n\" 的长度为（　）。",
+      "source": "期末练习 · 单选第 11 题",
+      "explanation": "\\n 只算一个字符。strlen 不统计末尾的空字符 \\0。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "7"
+        },
+        {
+          "id": "c",
+          "text": "8"
+        },
+        {
+          "id": "d",
+          "text": "9"
+        }
+      ],
+      "answerId": "b"
+    },
+    {
+      "id": "s-13",
+      "revision": 1,
+      "topic": "运算符",
+      "prompt": "下列数值中最大值是（　）。",
+      "source": "期末练习 · 单选第 13 题",
+      "explanation": "四个整数表达式的结果依次为 3、2、4、0。% 计算余数。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "28/8"
+        },
+        {
+          "id": "b",
+          "text": "35/13"
+        },
+        {
+          "id": "c",
+          "text": "28%8"
+        },
+        {
+          "id": "d",
+          "text": "35%5"
+        }
+      ],
+      "answerId": "c"
+    },
+    {
+      "id": "s-16",
+      "revision": 1,
+      "topic": "运算符",
+      "prompt": "x 为 int 类型，x > 5 的逻辑否定是（　）。",
+      "source": "期末练习 · 单选第 16 题",
+      "explanation": "大于 5 的反面包含等于 5 的情况。",
+      "kind": "choice",
+      "options": [
+        {
+          "id": "a",
+          "text": "x < 5"
+        },
+        {
+          "id": "b",
+          "text": "x != 5"
+        },
+        {
+          "id": "c",
+          "text": "x >= 5"
+        },
+        {
+          "id": "d",
+          "text": "x <= 5"
+        }
+      ],
+      "answerId": "d"
+    },
+    {
+      "id": "j-03",
+      "revision": 1,
+      "topic": "注释",
+      "prompt": "在 C 语言程序中，只有一种使用注释的方法。（按 C99 及以后版本）",
+      "source": "期末练习 · 判断第 3 题",
+      "explanation": "可以使用 // 单行注释和 /* ... */ 块注释。",
+      "kind": "judge",
+      "answer": false
+    },
+    {
+      "id": "j-04",
+      "revision": 1,
+      "topic": "标识符",
+      "prompt": "在基本英文字符范围内，标识符的首字符只能是英文字母或下划线，不能是数字。",
+      "source": "期末练习 · 判断第 4 题",
+      "explanation": "数字可以出现在后续位置，例如 total2。",
+      "kind": "judge",
+      "answer": true
+    },
+    {
+      "id": "j-05",
+      "revision": 1,
+      "topic": "格式化输出",
+      "prompt": "下列语句输出的 x 所占宽度将小于 6 个字符位置。",
+      "source": "期末练习 · 判断第 5 题",
+      "explanation": "%6d 指定最小宽度为 6，位数不足时补空格，超出时完整输出。",
+      "code": "printf(\"%6d\", x);",
+      "kind": "judge",
+      "answer": false
+    }
+  ]
+}

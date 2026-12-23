@@ -1,0 +1,509 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01C757ACC25D865D88E366F7 /* Study.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC1B2C5104FBC555A0FEFFFA /* Study.swift */; };
+		15578392CD401DEAC3797A40 /* banks in Resources */ = {isa = PBXBuildFile; fileRef = AD16149DF4F12DE07F5FB965 /* banks */; };
+		449A2E0293104E0F8B75F2BA /* catalog.json in Resources */ = {isa = PBXBuildFile; fileRef = D895AEF9C3BEDA493963FB9E /* catalog.json */; };
+		479767840E2493AA129002AE /* Bank.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A1E50EFB905916B0F8BDC26 /* Bank.swift */; };
+		86DF3A443DF3DC72F5644247 /* QuizBankApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2315CC3139FF3A3A3679775E /* QuizBankApp.swift */; };
+		8E8CF8887FEE4F91031D4A5E /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7FB4B52B51B014EDBDE2445D /* Foundation.framework */; };
+		93380C76B956FF41EBDDBBC5 /* QuizBankUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE7F7E9114C8DD60C5AD0D35 /* QuizBankUITests.swift */; };
+		9751C14E9A53D63D429CDD2D /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF2E8AC16D5D11A7DAC99CB3 /* Theme.swift */; };
+		A780547D561C1D2036A8DBCC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 139639F3EF1329625A796EB1 /* Assets.xcassets */; };
+		AC7CC9645D67DE44BFF73E62 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCC95FFF1C3ADE8A9C38F599 /* Library.swift */; };
+		C9BCF07CC80D62DEB32B9957 /* Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10E93C9C1953A4D93FF6252 /* Home.swift */; };
+		CB9D927CBCD822F8332E846C /* Practice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14869DA9158F9D6DC0DD0054 /* Practice.swift */; };
+		F77B36B250AB9ECE5934D02A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7FB4B52B51B014EDBDE2445D /* Foundation.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A121AE166B960D667FA2AC11 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9EACCA4EEFA20FD325EA697C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BACEA74301DBE0128D071727;
+			remoteInfo = QuizBank;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0A1E50EFB905916B0F8BDC26 /* Bank.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Bank.swift; sourceTree = "<group>"; };
+		139639F3EF1329625A796EB1 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		14869DA9158F9D6DC0DD0054 /* Practice.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Practice.swift; sourceTree = "<group>"; };
+		2315CC3139FF3A3A3679775E /* QuizBankApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = QuizBankApp.swift; sourceTree = "<group>"; };
+		2C46FD4431D3255AB734CF16 /* QuizBankUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = QuizBankUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7FB4B52B51B014EDBDE2445D /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		9C0A03A50894322D532CE08D /* QuizBank.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QuizBank.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AD16149DF4F12DE07F5FB965 /* banks */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = banks; sourceTree = "<group>"; };
+		AE7F7E9114C8DD60C5AD0D35 /* QuizBankUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = QuizBankUITests.swift; sourceTree = "<group>"; };
+		AF2E8AC16D5D11A7DAC99CB3 /* Theme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		CC1B2C5104FBC555A0FEFFFA /* Study.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Study.swift; sourceTree = "<group>"; };
+		D895AEF9C3BEDA493963FB9E /* catalog.json */ = {isa = PBXFileReference; includeInIndex = 1; path = catalog.json; sourceTree = "<group>"; };
+		DCC95FFF1C3ADE8A9C38F599 /* Library.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
+		F10E93C9C1953A4D93FF6252 /* Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Home.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1713096DC1115B7DC88DBD62 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F77B36B250AB9ECE5934D02A /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2658927CA5E12175D6EC0FDD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8E8CF8887FEE4F91031D4A5E /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		339056C1771F518D3B314926 /* 内置题库 */ = {
+			isa = PBXGroup;
+			children = (
+				D895AEF9C3BEDA493963FB9E /* catalog.json */,
+				AD16149DF4F12DE07F5FB965 /* banks */,
+			);
+			name = "内置题库";
+			path = "../docs/题库仓库";
+			sourceTree = "<group>";
+		};
+		354F14F66143E3589B74DA87 /* QuizBankUITests */ = {
+			isa = PBXGroup;
+			children = (
+				AE7F7E9114C8DD60C5AD0D35 /* QuizBankUITests.swift */,
+			);
+			name = QuizBankUITests;
+			path = QuizBankUITests;
+			sourceTree = "<group>";
+		};
+		3AB234B80F3CC45AAC9827F0 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				51A7A5CEB5D5A58156266319 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		51A7A5CEB5D5A58156266319 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				7FB4B52B51B014EDBDE2445D /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		8B7E128D2509C7B0EB5615F3 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9C0A03A50894322D532CE08D /* QuizBank.app */,
+				2C46FD4431D3255AB734CF16 /* QuizBankUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E043B9547B1E72EF7ECDB2BA = {
+			isa = PBXGroup;
+			children = (
+				8B7E128D2509C7B0EB5615F3 /* Products */,
+				3AB234B80F3CC45AAC9827F0 /* Frameworks */,
+				F93AF104D51EFD9ACE580AD6 /* QuizBank */,
+				354F14F66143E3589B74DA87 /* QuizBankUITests */,
+				339056C1771F518D3B314926 /* 内置题库 */,
+			);
+			sourceTree = "<group>";
+		};
+		F93AF104D51EFD9ACE580AD6 /* QuizBank */ = {
+			isa = PBXGroup;
+			children = (
+				0A1E50EFB905916B0F8BDC26 /* Bank.swift */,
+				F10E93C9C1953A4D93FF6252 /* Home.swift */,
+				DCC95FFF1C3ADE8A9C38F599 /* Library.swift */,
+				14869DA9158F9D6DC0DD0054 /* Practice.swift */,
+				2315CC3139FF3A3A3679775E /* QuizBankApp.swift */,
+				CC1B2C5104FBC555A0FEFFFA /* Study.swift */,
+				AF2E8AC16D5D11A7DAC99CB3 /* Theme.swift */,
+				139639F3EF1329625A796EB1 /* Assets.xcassets */,
+			);
+			name = QuizBank;
+			path = QuizBank;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BACEA74301DBE0128D071727 /* QuizBank */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DACA33C0FCF54E7B0999B9EF /* Build configuration list for PBXNativeTarget "QuizBank" */;
+			buildPhases = (
+				23B172AB0C7ADACF654470F4 /* Sources */,
+				1713096DC1115B7DC88DBD62 /* Frameworks */,
+				6EFE007C74A18EBABB25E21F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = QuizBank;
+			productName = QuizBank;
+			productReference = 9C0A03A50894322D532CE08D /* QuizBank.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BD4397DC9D811CC35FA45BC7 /* QuizBankUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A564D95EE8A77945628F9897 /* Build configuration list for PBXNativeTarget "QuizBankUITests" */;
+			buildPhases = (
+				5E78FE4EC73E0D53E980EB8E /* Sources */,
+				2658927CA5E12175D6EC0FDD /* Frameworks */,
+				129453635D9EE29FBCA4E513 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FCEE8B3941E686D902E91921 /* PBXTargetDependency */,
+			);
+			name = QuizBankUITests;
+			productName = QuizBankUITests;
+			productReference = 2C46FD4431D3255AB734CF16 /* QuizBankUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9EACCA4EEFA20FD325EA697C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = D7AECF523FDCE2BC302EF8C5 /* Build configuration list for PBXProject "QuizBank" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				Base,
+				en,
+			);
+			mainGroup = E043B9547B1E72EF7ECDB2BA;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = 8B7E128D2509C7B0EB5615F3 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BACEA74301DBE0128D071727 /* QuizBank */,
+				BD4397DC9D811CC35FA45BC7 /* QuizBankUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		129453635D9EE29FBCA4E513 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6EFE007C74A18EBABB25E21F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A780547D561C1D2036A8DBCC /* Assets.xcassets in Resources */,
+				449A2E0293104E0F8B75F2BA /* catalog.json in Resources */,
+				15578392CD401DEAC3797A40 /* banks in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		23B172AB0C7ADACF654470F4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				479767840E2493AA129002AE /* Bank.swift in Sources */,
+				C9BCF07CC80D62DEB32B9957 /* Home.swift in Sources */,
+				AC7CC9645D67DE44BFF73E62 /* Library.swift in Sources */,
+				CB9D927CBCD822F8332E846C /* Practice.swift in Sources */,
+				86DF3A443DF3DC72F5644247 /* QuizBankApp.swift in Sources */,
+				01C757ACC25D865D88E366F7 /* Study.swift in Sources */,
+				9751C14E9A53D63D429CDD2D /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E78FE4EC73E0D53E980EB8E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				93380C76B956FF41EBDDBBC5 /* QuizBankUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FCEE8B3941E686D902E91921 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = QuizBank;
+			target = BACEA74301DBE0128D071727 /* QuizBank */;
+			targetProxy = A121AE166B960D667FA2AC11 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2747B79EBA8FAF4BE66347FB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "轻题";
+				INFOPLIST_FILE = QuizBank/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wygkzqa.QuizBank;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		84F7F3B188FE80E1BF0DEC6C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		88DF78D0C263E306143AC03B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AFD56FA3154EFE116378C0E2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wygkzqa.QuizBankUITests;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = QuizBank;
+			};
+			name = Debug;
+		};
+		DF608BA316D26DC66750C87E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wygkzqa.QuizBankUITests;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = QuizBank;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F65A90C522879D5E8705F003 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "轻题";
+				INFOPLIST_FILE = QuizBank/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wygkzqa.QuizBank;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A564D95EE8A77945628F9897 /* Build configuration list for PBXNativeTarget "QuizBankUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DF608BA316D26DC66750C87E /* Release */,
+				AFD56FA3154EFE116378C0E2 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D7AECF523FDCE2BC302EF8C5 /* Build configuration list for PBXProject "QuizBank" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				88DF78D0C263E306143AC03B /* Debug */,
+				84F7F3B188FE80E1BF0DEC6C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DACA33C0FCF54E7B0999B9EF /* Build configuration list for PBXNativeTarget "QuizBank" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F65A90C522879D5E8705F003 /* Release */,
+				2747B79EBA8FAF4BE66347FB /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9EACCA4EEFA20FD325EA697C /* Project object */;
+}

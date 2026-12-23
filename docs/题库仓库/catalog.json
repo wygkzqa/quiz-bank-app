@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "subjects": [
+    {
+      "id": "c",
+      "title": "C 语言程序设计",
+      "version": 1,
+      "path": "banks/c-v1.json",
+      "count": 10,
+      "sha256": "49b767ff0f9da7258281d2fd8adf04286095d39fda8310ab8684601e1d80d77c"
+    },
+    {
+      "id": "english3",
+      "title": "理工英语 3",
+      "version": 1,
+      "path": "banks/english3-v1.json",
+      "count": 215,
+      "sha256": "88f55e8b8fd713b577a5a20baba6b03eca802df0fcf43abd7d812c0dc934eb77"
+    }
+  ]
+}

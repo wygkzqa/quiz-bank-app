@@ -1,0 +1,35 @@
+# 刷题 App 的公开题库
+
+仓库根目录放 catalog.json、banks/、build_catalog.py 和 .gitattributes。目录和题库采用 UTF-8 JSON。只发布允许公开的资料，不放个人记录、密钥或原始扫描件。
+
+## 修改一道题
+
+1. 复制 banks/english3-v1.json 为 banks/english3-v2.json，文件内的 version 改为 2。保留旧文件。
+2. 编辑题目，不变更原有题目的 id。改正确答案、实质性修改题意时，将该题 revision 加 1。只改错别字或补解析无需增加 revision。
+3. 在仓库根目录执行 `python3 build_catalog.py`。脚本只依赖 Python 3 标准库，会选取各科最新版本，检查题目引用并生成 catalog.json。请用 LF 换行保存文件。
+4. 确认检查通过，将新文件和 catalog.json 一起提交到 main 分支。若要撤回内容，将正确的旧内容作为更高版本重新发布。
+5. App 读取目录后只会下载版本有变化的科目。若只上传新版题库文件，未更新目录，App 将继续使用旧版。
+
+## 增加一科
+
+复制 banks/c-v1.json 为 banks/math-v1.json，将 id 改为 math，修改 title，替换 questions，并重建目录。科目 ID 使用小写英文、数字和连字符。只要沿用现有题型，App 无需改代码。
+
+## 题目约定
+
+| 字段 | 含义 |
+| --- | --- |
+| id | 科目内永久唯一，不能在重新排序时重排，也不能回收旧 ID |
+| revision | 从 1 开始。用于区分影响判分的题目修订 |
+| topic、prompt、source | 专项名称、题干、出处 |
+| kind = choice | options 是带 id 和 text 的数组，answerId 指向正确选项。屏幕上的 A/B/C 由展示顺序产生 |
+| kind = judge | answer 是布尔值 true 或 false |
+| kind = selfCheck | reference 是参考答案，学习者看后自评 |
+| passageId | 关联 passages 中的一篇原文。没有原文时省略 |
+| code、explanation、frequency | 可选的代码块、解析和出现套数 |
+| collections | 有序题目 ID 列表。高频题和模拟卷都可以用同一机制组织 |
+
+## 本版内容
+
+- 理工英语 3 包含 170 道单选、25 道判断、20 道翻译。50 道阅读小题已计入单选与判断。高频 100 题是其中一个集合。第 5、110、111、142 题缺少已核实答案，暂不收录。第 6、91 题合并了文字相同的选项。英语保留来源给出的答案，未逐题做学科审校。
+- C 语言程序设计选取 10 题演示单选、判断、代码块和解析，部分题干为明确语境做了改写。正式导入时请核对扫描原题、答案和解析。
+- 脚本检查数据结构和关联关系，不能判定知识内容是否正确。
