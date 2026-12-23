@@ -7,7 +7,19 @@ struct LibraryView: View {
         @Bindable var library = library
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                Text("题库更新").font(.largeTitle.bold())
+                HStack {
+                    Text("题库更新").font(.largeTitle.bold())
+                    Spacer()
+                    Button { Task { await library.update(manual: true) } } label: {
+                        HStack(spacing: 8) {
+                            if library.busy { ProgressView() } else { Image(systemName: "arrow.clockwise") }
+                            Text(library.busy ? "正在检查" : "检查并更新")
+                        }
+                        .font(.subheadline.bold())
+                        .padding(.horizontal, 16).frame(minHeight: 44)
+                        .background(.white, in: Capsule())
+                    }.disabled(library.busy)
+                }
                 VStack(spacing: 16) {
                     HStack(spacing: 12) {
                         Image(systemName: "point.3.connected.trianglepath.dotted")
@@ -56,14 +68,6 @@ struct LibraryView: View {
                     }.card()
                 }
             }.padding(20)
-        }
-        .safeAreaInset(edge: .bottom) {
-            Button { Task { await library.update(manual: true) } } label: {
-                HStack {
-                    if library.busy { ProgressView().tint(.white) } else { Image(systemName: "arrow.clockwise") }
-                    Text(library.busy ? "正在检查…" : "检查并更新")
-                }.primaryAction()
-            }.disabled(library.busy).padding(.horizontal, 20).padding(.vertical, 8)
         }.pageStyle()
     }
 }

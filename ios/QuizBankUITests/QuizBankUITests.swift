@@ -55,6 +55,17 @@ final class QuizBankUITests: XCTestCase {
         XCTAssertTrue(app.buttons["练习 1 题"].waitForExistence(timeout: 4))
     }
 
+    func testViewAnswer() {
+        tap("bank-c")
+        tap("topic-循环结构")
+        tap("查看答案")
+        XCTAssertTrue(app.staticTexts["正确答案 A  ·  查看答案，不计分"].waitForExistence(timeout: 5))
+        tap("next")
+        XCTAssertTrue(app.staticTexts["查看答案 1 题 · 不计分"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["客观题答对 0 / 1 题"].exists)
+        XCTAssertTrue(app.staticTexts["本轮错题 0 道"].exists)
+    }
+
     func testReadingPosition() {
         tap("bank-english3")
         tap("topic-阅读理解")

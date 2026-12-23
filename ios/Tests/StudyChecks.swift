@@ -54,6 +54,29 @@ struct StudyChecks {
             precondition(restored.progress(bank, q2)?.needsReview(q2) == true)
             restored.restore(bank, first)
             precondition(restored.progress(bank, first)?.needsReview(first) == true)
+            let choice = bank.questions.first { $0.kind == .choice }!
+            let judge = bank.questions.first { $0.kind == .judge }!
+            restored.start(bank, "只看答案", [choice, judge])
+            restored.revealAnswer()
+            restored.revealAnswer()
+            restored.answer(choice.correctID)
+            let resumed = try Study(container: container)
+            precondition(resumed.round?.finishedCount == 1 && resumed.round?.answers.isEmpty == true)
+            resumed.resume()
+            precondition(resumed.round?.current?.id == judge.id && resumed.round?.hasFeedback == false)
+            resumed.revealAnswer()
+            resumed.advance()
+            precondition(resumed.round?.completed == true && resumed.round?.mistakes.isEmpty == true)
+            precondition(resumed.round?.revealedIDs == [choice.id, judge.id])
+            precondition(resumed.progress(bank, first)?.streak == 0)
+            precondition(resumed.progress(bank, judge) == nil)
+            if let translation = bank.questions.first(where: { $0.kind == .selfCheck }) {
+                resumed.start(bank, "自评", [translation])
+                resumed.revealAnswer()
+                precondition(resumed.round?.hasFeedback == false)
+            }
+            let count = try container.mainContext.fetchCount(FetchDescriptor<Attempt>())
+            precondition(count == 3)
             print("通过 · \(bank.title) · \(bank.questions.count) 题")
         }
     }

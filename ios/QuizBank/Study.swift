@@ -64,11 +64,14 @@ struct Round: Codable, Identifiable {
     let questions: [Question]
     var index = 0
     var answers: [String: String] = [:]
+    // 旧版的练习快照没有这个字段。
+    var revealedIDs: Set<String>?
 
     var current: Question? { index < questions.count ? questions[index] : nil }
+    var finishedCount: Int { answers.count + (revealedIDs?.count ?? 0) }
+    var hasFeedback: Bool { finishedCount > index }
     var mistakes: [Question] { questions.filter { answers[$0.id] != nil && answers[$0.id] != $0.correctID } }
     var completed: Bool { index == questions.count }
-    var nextNumber: Int { min(questions.count, answers.count + 1) }
 }
 
 @Model
@@ -122,8 +125,14 @@ final class Study {
         presenting = round?.id == next.id
     }
 
+    func revealAnswer() {
+        guard var next = round, let q = next.current, q.kind != .selfCheck, !next.hasFeedback else { return }
+        next.revealedIDs = (next.revealedIDs ?? []).union([q.id])
+        save(next)
+    }
+
     func answer(_ choice: String) {
-        guard var next = round, let q = next.current, next.answers[q.id] == nil,
+        guard var next = round, let q = next.current, !next.hasFeedback,
               q.choices.contains(where: { $0.id == choice }) else { return }
         let attempt = Attempt(next, q, choice)
         context.insert(attempt)
@@ -133,13 +142,13 @@ final class Study {
     }
 
     func advance() {
-        guard var next = round, let q = next.current, next.answers[q.id] != nil else { return }
+        guard var next = round, next.hasFeedback else { return }
         next.index += 1
         save(next)
     }
 
     func resume() {
-        if let round, let current = round.current, round.answers[current.id] != nil { advance() }
+        if round?.hasFeedback == true { advance() }
         presenting = round != nil
     }
 

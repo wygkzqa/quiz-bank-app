@@ -20,8 +20,8 @@ struct HomeView: View {
                     }
                 }
                 if let round = study.round, !round.completed {
-                    hero(round.bank, title: round.title, done: round.answers.count, total: round.questions.count,
-                         button: round.answers.count == round.questions.count ? "查看结果" : "继续第 \(round.nextNumber) 题") {
+                    hero(round.bank, title: round.title, done: round.finishedCount, total: round.questions.count,
+                         button: round.finishedCount == round.questions.count ? "查看结果" : "继续第 \(round.finishedCount + 1) 题") {
                         study.resume()
                     }
                 }

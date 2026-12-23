@@ -30,7 +30,7 @@ struct PracticeView: View {
                                 .accessibilityIdentifier("favorite")
                             }
                         }
-                    if round.answers[q.id] != nil {
+                    if round.hasFeedback {
                         Button {
                             revealed = false
                             study.advance()
@@ -40,6 +40,12 @@ struct PracticeView: View {
                                 Image(systemName: "arrow.right")
                             }.primaryAction()
                         }.accessibilityIdentifier("next").padding(.horizontal, 20).padding(.vertical, 8)
+                    } else if q.kind != .selfCheck {
+                        Button { study.revealAnswer() } label: {
+                            Label("查看答案", systemImage: "eye").primaryAction(true)
+                        }
+                        .accessibilityHint("显示正确答案和已有解析，本题不计分")
+                        .padding(.horizontal, 20).padding(.vertical, 8)
                     }
                 } else {
                     summary(round)
@@ -89,18 +95,19 @@ struct PracticeView: View {
                     if q.kind != .selfCheck || revealed || selected != nil {
                         VStack(spacing: 8) {
                             ForEach(Array(q.choices.enumerated()), id: \.element.id) { index, option in
-                                optionRow(q, option, index, selected)
+                                optionRow(q, option, index, selected, round.hasFeedback)
                             }
                         }
                     }
-                    if let selected {
-                        let right = selected == q.correctID
+                    if round.hasFeedback {
                         VStack(alignment: .leading, spacing: 12) {
                             if q.kind == .selfCheck {
-                                Text(right ? "自评掌握" : "已加入错题").bold().foregroundStyle(Color.brand)
+                                Text(selected == q.correctID ? "自评掌握" : "已加入错题").bold().foregroundStyle(Color.brand)
                             } else if let index = q.choices.firstIndex(where: { $0.id == q.correctID }) {
-                                Text("正确答案 \(letter(index))  ·  \(right ? "回答正确" : "已加入错题")")
+                                let result = selected == nil ? "查看答案，不计分" : selected == q.correctID ? "回答正确" : "已加入错题"
+                                Text("正确答案 \(letter(index))  ·  \(result)")
                                     .bold().foregroundStyle(Color.brand)
+                                if selected == nil { Text(q.choices[index].text) }
                             }
                             if let explanation = q.explanation { Text(explanation).lineSpacing(4) }
                             Text(q.source).detail()
@@ -108,8 +115,8 @@ struct PracticeView: View {
                     }
                 }.padding(20)
             }
-            .onChange(of: selected) {
-                if selected != nil { withAnimation { proxy.scrollTo("feedback", anchor: .bottom) } }
+            .onChange(of: round.hasFeedback) {
+                if round.hasFeedback { withAnimation { proxy.scrollTo("feedback", anchor: .bottom) } }
             }
         }
     }
@@ -127,9 +134,9 @@ struct PracticeView: View {
         index < 26 ? String(UnicodeScalar(65 + index)!) : "\(index + 1)"
     }
 
-    private func optionRow(_ q: Question, _ option: Question.Option, _ index: Int, _ selected: String?) -> some View {
+    private func optionRow(_ q: Question, _ option: Question.Option, _ index: Int, _ selected: String?, _ hasFeedback: Bool) -> some View {
         let selfCheck = q.kind == .selfCheck
-        let correct = selected != nil && !selfCheck && option.id == q.correctID
+        let correct = hasFeedback && !selfCheck && option.id == q.correctID
         let highlighted = correct || (selfCheck && option.id == selected)
         let wrong = !selfCheck && !correct && option.id == selected
         let tint: Color = highlighted ? .brand : wrong ? .wrong : .ink
@@ -158,11 +165,11 @@ struct PracticeView: View {
         }
         .accessibilityIdentifier("option-\(index)")
         .buttonStyle(.plain)
-        .allowsHitTesting(selected == nil)
+        .allowsHitTesting(!hasFeedback)
     }
 
     private func summary(_ round: Round) -> some View {
-        let objective = round.questions.filter { $0.kind != .selfCheck }
+        let objective = round.questions.filter { $0.kind != .selfCheck && round.answers[$0.id] != nil }
         let correct = objective.filter { round.answers[$0.id] == $0.correctID }.count
         let translations = round.questions.filter { $0.kind == .selfCheck }
         let mastered = translations.filter { round.answers[$0.id] == $0.correctID }.count
@@ -182,6 +189,7 @@ struct PracticeView: View {
                         }
                     }
                     if !translations.isEmpty { Text("翻译自评掌握 \(mastered) / \(translations.count) 题") }
+                    if let viewed = round.revealedIDs { Text("查看答案 \(viewed.count) 题 · 不计分") }
                     Text("本轮错题 \(round.mistakes.count) 道")
                     let review = repeatQuestions.filter { study.progress(bank, $0)?.needsReview($0) == true }
                     Text("仍待复习 \(review.count) 道")
