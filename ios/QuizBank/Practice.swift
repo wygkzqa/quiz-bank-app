@@ -4,8 +4,7 @@ struct PracticeView: View {
     @Environment(Study.self) private var study
     @Environment(Library.self) private var library
     @State private var revealed = false
-    @State private var lookingUpOptions = false
-    @State private var definition: Definition?
+    @State private var optionWords: [String] = []
 
     var body: some View {
         if let round = study.round {
@@ -36,7 +35,6 @@ struct PracticeView: View {
                     if round.hasFeedback {
                         Button {
                             revealed = false
-                            lookingUpOptions = false
                             study.advance()
                         } label: {
                             HStack {
@@ -65,29 +63,8 @@ struct PracticeView: View {
                 }
             }
             .pageStyle()
-            .environment(\.openURL, OpenURLAction { url in
-                guard url.scheme == "quizword", let word = url.pathComponents.last,
-                      let meaning = bank.glossary?[word.lowercased()] else { return .discarded }
-                definition = Definition(word: word, meaning: meaning)
-                return .handled
-            })
-            .sheet(item: $definition) { item in
-                VStack(alignment: .leading, spacing: 12) {
-                    HStack {
-                        Label("单词释义", systemImage: "book").foregroundStyle(Color.brand).bold()
-                        Spacer()
-                        Button("完成") { definition = nil }.frame(minHeight: 44)
-                    }
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 12) {
-                            Text(item.word).font(.title.bold())
-                            Text(item.meaning).font(.title3)
-                        }.frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                }
-                .padding(20).foregroundStyle(Color.ink)
-                .presentationDetents([.height(220), .medium])
-                .presentationDragIndicator(.visible)
+            .sheet(isPresented: Binding(get: { !optionWords.isEmpty }, set: { if !$0 { optionWords = [] } })) {
+                Definitions(words: optionWords, glossary: bank.glossary ?? [:])
             }
         }
     }
@@ -103,17 +80,6 @@ struct PracticeView: View {
                         Text("\(type)  ·  \(q.topic)").font(.subheadline.bold()).foregroundStyle(Color.brand)
                         Spacer()
                         Text("\(round.index + 1) / \(round.questions.count)").monospacedDigit().detail()
-                    }
-                    if bank.glossary != nil {
-                        HStack {
-                            Label("轻点英文查词", systemImage: "book").detail()
-                            Spacer()
-                            if q.kind == .choice && !round.hasFeedback {
-                                Button(lookingUpOptions ? "返回作答" : "选项查词") {
-                                    lookingUpOptions.toggle()
-                                }.font(.subheadline.bold()).foregroundStyle(Color.brand).frame(minHeight: 44)
-                            }
-                        }
                     }
                     WordText(text: q.prompt, glossary: bank.glossary).font(.body.bold()).lineSpacing(4)
                     if let code = q.code {
@@ -215,7 +181,6 @@ struct PracticeView: View {
         let wrong = !selfCheck && !correct && option.id == selected
         let tint: Color = highlighted ? .brand : wrong ? .wrong : .ink
         let shape = RoundedRectangle(cornerRadius: 16)
-        let lookup = glossary != nil && q.kind == .choice && (lookingUpOptions || hasFeedback)
         let row = HStack(spacing: 12) {
             if !selfCheck {
                 Text(letter(index)).font(.subheadline.bold())
@@ -223,7 +188,7 @@ struct PracticeView: View {
                     .frame(width: 32, height: 32)
                     .background(highlighted || wrong ? tint : Color.page, in: Circle())
             }
-            WordText(text: option.text, glossary: lookup ? glossary : nil).multilineTextAlignment(.leading).fontWeight(highlighted || wrong ? .bold : .regular)
+            WordText(text: option.text, glossary: hasFeedback ? glossary : nil).multilineTextAlignment(.leading).fontWeight(highlighted || wrong ? .bold : .regular)
             Spacer(minLength: 0)
             if highlighted || wrong {
                 Image(systemName: wrong ? "xmark" : "checkmark")
@@ -236,8 +201,24 @@ struct PracticeView: View {
         .background(highlighted ? Color.foam : wrong ? .blush : .white, in: shape)
         .overlay(shape.stroke(highlighted || wrong ? tint : .clear))
         .contentShape(shape)
-        if lookup || hasFeedback {
+        if hasFeedback {
             row
+        } else if q.kind == .choice, let glossary, option.text.contains(where: \.isLetter) {
+            let showWords = {
+                optionWords = wordRanges(in: option.text, glossary: glossary).map { String(option.text[$0]) }
+            }
+            row
+                .gesture(LongPressGesture().exclusively(before: TapGesture()).onEnded { gesture in
+                    switch gesture {
+                    case .first: showWords()
+                    case .second: study.answer(option.id)
+                    }
+                })
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isButton)
+                .accessibilityIdentifier("option-\(index)")
+                .accessibilityAction { study.answer(option.id) }
+                .accessibilityAction(named: "查看单词释义", showWords)
         } else {
             Button { study.answer(option.id) } label: { row }
                 .accessibilityIdentifier("option-\(index)")
@@ -343,37 +324,86 @@ private struct PassagePaging: ViewModifier {
     }
 }
 
-private struct Definition: Identifiable {
-    let word, meaning: String
-    var id: String { word }
+private struct Definitions: View {
+    let words: [String]
+    let glossary: [String: String]
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Label("单词释义", systemImage: "book").foregroundStyle(Color.brand).bold()
+                Spacer()
+                Button("完成") { dismiss() }.frame(minHeight: 44)
+            }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    ForEach(words.indices, id: \.self) { index in
+                        let word = words[index]
+                        if index > 0 { Divider() }
+                        Text(word).font(words.count == 1 ? .title.bold() : .headline)
+                        Text(glossary[word.lowercased()] ?? "").font(.title3)
+                    }
+                }.frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+        .padding(20).foregroundStyle(Color.ink)
+        .presentationDetents(words.count == 1 ? [.height(220), .medium] : [.medium, .large])
+        .presentationDragIndicator(.visible)
+    }
+}
+
+private func wordRanges(in text: String, glossary: [String: String]) -> [Range<String.Index>] {
+    var ranges: [Range<String.Index>] = []
+    for match in text.ranges(of: #/[a-zA-Z]+(?:[-—][a-zA-Z]+)*(?:'[a-zA-Z]+|[0-9]+)?/#) {
+        if glossary[text[match].lowercased()] != nil {
+            ranges.append(match)
+        } else {
+            for part in text[match].ranges(of: #/[a-zA-Z]+(?:'[a-zA-Z]+)?/#) where glossary[text[part].lowercased()] != nil {
+                ranges.append(part)
+            }
+        }
+    }
+    return ranges
 }
 
 private struct WordText: View {
     let text: String
     let glossary: [String: String]?
+    @State private var selection: Selection?
+
+    private struct Selection: Identifiable {
+        let id: Int
+        let word: String
+    }
 
     var body: some View {
         if let glossary {
-            Text(linkedWords(glossary)).tint(.ink)
+            let ranges = wordRanges(in: text, glossary: glossary)
+            Text(linkedWords(ranges)).tint(.ink)
+                .environment(\.openURL, OpenURLAction { url in
+                    guard url.scheme == "quizword", let index = Int(url.lastPathComponent),
+                          ranges.indices.contains(index) else { return .discarded }
+                    selection = Selection(id: index, word: String(text[ranges[index]]))
+                    return .handled
+                })
+                .sheet(item: $selection) { item in
+                    Definitions(words: [item.word], glossary: glossary)
+                }
         } else {
             Text(text)
         }
     }
 
-    private func linkedWords(_ glossary: [String: String]) -> AttributedString {
+    private func linkedWords(_ ranges: [Range<String.Index>]) -> AttributedString {
         var result = AttributedString(text)
-        func link(_ match: Range<String.Index>) {
-            let word = String(text[match])
-            if glossary[word.lowercased()] != nil, let range = Range(match, in: result) {
-                result[range].link = URL(string: "quizword://lookup/" + word)
-                result[range].underlineStyle = .none
-            }
-        }
-        for match in text.ranges(of: #/[a-zA-Z]+(?:[-—][a-zA-Z]+)*(?:'[a-zA-Z]+|[0-9]+)?/#) {
-            if glossary[text[match].lowercased()] != nil {
-                link(match)
-            } else {
-                for part in text[match].ranges(of: #/[a-zA-Z]+(?:'[a-zA-Z]+)?/#) { link(part) }
+        for (index, match) in ranges.enumerated() {
+            guard let range = Range(match, in: result) else { continue }
+            result[range].link = URL(string: "quizword://lookup/\(index)")
+            result[range].underlineStyle = .none
+            if selection?.id == index {
+                result[range].backgroundColor = .gold
+                result[range].foregroundColor = .deep
             }
         }
         return result

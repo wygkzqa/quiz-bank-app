@@ -74,9 +74,14 @@ final class QuizBankUITests: XCTestCase {
     func testTranslationAndExplanation() {
         tap("bank-english3")
         tap("topic-词汇语法")
-        tap("选项查词")
-        XCTAssertFalse(app.buttons["option-0"].exists)
-        tap("返回作答")
+        let option = app.buttons["option-0"]
+        XCTAssertTrue(option.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["轻点英文查词"].exists)
+        XCTAssertFalse(app.buttons["选项查词"].exists)
+        option.press(forDuration: 0.8)
+        XCTAssertTrue(app.staticTexts["coming"].waitForExistence(timeout: 5))
+        tap("完成")
+        XCTAssertTrue(option.waitForExistence(timeout: 5))
         tap("查看答案")
         XCTAssertTrue(app.staticTexts["那么，跟我一起去百货商店怎么样？"].waitForExistence(timeout: 5))
         tap("exit")
