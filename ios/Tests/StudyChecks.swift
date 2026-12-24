@@ -37,6 +37,15 @@ struct StudyChecks {
                 precondition(speechHint(for: "read", ipa: "ɹɛd") == "ɹɛd")
                 precondition(speechHint(for: "used", ipa: nil) == nil)
                 let old = try JSONDecoder().decode(Bank.self, from: Data(contentsOf: base.appending(path: "banks/english3-v1.json")))
+                precondition(bank.passages.count == 10)
+                for passage in old.passages {
+                    precondition(passage.valid && passage.sentences == nil)
+                    precondition(bank.annotated(passage).sentences?.isEmpty == false)
+                }
+                let changed = Bank.Passage(id: "read-1", text: "A different passage.", sentences: nil)
+                precondition(bank.annotated(changed).sentences == nil)
+                precondition(!Bank.Passage(id: "test", text: "More.", sentences: [.init(text: "Less.", translation: "更少。")]).valid)
+                precondition(!Bank.Passage(id: "test", text: "More.", sentences: [.init(text: "More.", translation: " ")]).valid)
                 let topic = "词汇语法"
                 let questions = old.questions.filter { $0.topic == topic }
                 let legacy = Round(id: UUID(), bank: old, title: topic, questions: questions, index: 47,

@@ -97,7 +97,13 @@ final class QuizBankUITests: XCTestCase {
         tap("topic-阅读理解")
         let passage = app.scrollViews["passage"]
         XCTAssertTrue(passage.waitForExistence(timeout: 5))
-        let text = passage.staticTexts.firstMatch
+        XCTAssertFalse(app.buttons["上一屏原文"].exists)
+        XCTAssertFalse(app.buttons["下一屏原文"].exists)
+        let text = passage.staticTexts["电子书也叫电子图书，是纸质书的数字版本，可以下载阅读。"]
+        XCTAssertTrue(text.waitForExistence(timeout: 5))
+        tap("展开")
+        XCTAssertTrue(app.buttons["收起"].waitForExistence(timeout: 3))
+        tap("收起")
         let start = text.frame.minY
         passage.swipeUp()
         let offset = text.frame.minY

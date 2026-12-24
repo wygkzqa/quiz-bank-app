@@ -17,7 +17,7 @@ struct PracticeView: View {
                         .animation(.easeOut(duration: 0.2), value: round.index)
                         .padding(.horizontal, 20).padding(.vertical, 12)
                     if let passage = round.bank.passages.first(where: { $0.id == q.passageId }) {
-                        PassageView(passage: passage, glossary: bank.glossary)
+                        PassageView(passage: bank.annotated(passage), glossary: bank.glossary)
                             .id(passage.id)
                             .padding(.horizontal, 20)
                     }
@@ -270,59 +270,38 @@ private struct PassageView: View {
     let passage: Bank.Passage
     let glossary: [String: String]?
     @State private var expanded = false
-    @State private var page = 0
 
     var body: some View {
         VStack(spacing: 4) {
             HStack(spacing: 4) {
                 Text("阅读原文").bold()
                 Spacer()
-                if #available(iOS 18, *) {
-                    Button { page -= 1 } label: {
-                        Image(systemName: "arrow.up").frame(width: 44, height: 44)
-                    }.accessibilityLabel("上一屏原文")
-                    Button { page += 1 } label: {
-                        Image(systemName: "arrow.down").frame(width: 44, height: 44)
-                    }.accessibilityLabel("下一屏原文")
-                }
                 Button { expanded.toggle() } label: {
-                    HStack(spacing: 4) {
-                        Text(expanded ? "收起" : "展开")
-                        Image(systemName: expanded ? "chevron.up" : "chevron.down")
-                    }.frame(minHeight: 44)
+                    Text(expanded ? "收起" : "展开")
+                        .font(.subheadline.bold()).foregroundStyle(Color.brand)
+                        .frame(minWidth: 44, minHeight: 44, alignment: .trailing)
+                        .contentShape(Rectangle())
                 }
             }
-            let text = ScrollView {
-                WordText(text: passage.text, glossary: glossary).lineSpacing(4).frame(maxWidth: .infinity, alignment: .leading)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    if let sentences = passage.sentences {
+                        ForEach(sentences.indices, id: \.self) { index in
+                            let sentence = sentences[index]
+                            VStack(alignment: .leading, spacing: 6) {
+                                WordText(text: sentence.text, glossary: glossary).lineSpacing(4)
+                                Text(sentence.translation).detail().lineSpacing(3)
+                            }
+                        }
+                    } else {
+                        WordText(text: passage.text, glossary: glossary).lineSpacing(4)
+                    }
+                }.frame(maxWidth: .infinity, alignment: .leading)
             }.accessibilityIdentifier("passage")
-            if #available(iOS 18, *) {
-                text.modifier(PassagePaging(page: page))
-            } else {
-                text
-            }
         }
         .padding(.horizontal, 16).padding(.bottom, 12)
         .background(.white, in: RoundedRectangle(cornerRadius: 16))
-        .frame(maxHeight: expanded ? 360 : 176)
-    }
-}
-
-@available(iOS 18, *)
-private struct PassagePaging: ViewModifier {
-    let page: Int
-    @State private var position = ScrollPosition(edge: .top)
-    @State private var offset: CGFloat = 0
-    @State private var step: CGFloat = 0
-
-    func body(content: Content) -> some View {
-        content.scrollPosition($position)
-            .onScrollGeometryChange(for: CGRect.self) { $0.visibleRect } action: { _, rect in
-                offset = rect.minY
-                step = max(1, rect.height - 28)
-            }
-            .onChange(of: page) { before, after in
-                withAnimation { position.scrollTo(y: max(0, offset + (after > before ? step : -step))) }
-            }
+        .frame(maxHeight: expanded ? 360 : 216)
     }
 }
 

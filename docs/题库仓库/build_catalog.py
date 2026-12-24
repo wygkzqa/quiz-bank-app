@@ -23,6 +23,12 @@ def validate(bank):
     for passage in bank["passages"]:
         if not passage["text"].strip():
             raise ValueError("阅读原文为空")
+        if bank["id"] == "english3" or "sentences" in passage:
+            sentences = passage.get("sentences", [])
+            if not sentences or any(not s["text"].strip() or not s["translation"].strip() for s in sentences):
+                raise ValueError(f"{passage['id']} 缺少原句或译文")
+            if " ".join(s["text"] for s in sentences) != " ".join(passage["text"].split()):
+                raise ValueError(f"{passage['id']} 逐句英文与原文不一致")
     questions = unique_ids(bank["questions"])
     unique_ids(bank["collections"])
     for group in bank["collections"]:

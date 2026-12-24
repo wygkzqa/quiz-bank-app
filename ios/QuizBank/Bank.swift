@@ -38,7 +38,7 @@ struct Entry: Codable, Identifiable {
         guard bank.schemaVersion == 1, bank.id == id, bank.title == title, bank.version == version,
               bank.questions.count == count, ids.count == count,
               passages.count == bank.passages.count,
-              bank.passages.allSatisfy({ !$0.id.isEmpty && !$0.text.isBlank }),
+              bank.passages.allSatisfy(\.valid),
               Set(bank.collections.map(\.id)).count == bank.collections.count,
               bank.collections.allSatisfy({ group in
                   let members = Set(group.questionIds)
@@ -58,7 +58,18 @@ private extension String {
 
 struct Bank: Identifiable, Codable {
     struct Passage: Codable, Identifiable {
+        struct Sentence: Codable {
+            let text, translation: String
+        }
         let id, text: String
+        let sentences: [Sentence]?
+
+        var valid: Bool {
+            guard !id.isEmpty, !text.isBlank else { return false }
+            guard let sentences else { return true }
+            return sentences.allSatisfy { !$0.text.isBlank && !$0.translation.isBlank }
+                && sentences.map(\.text).joined(separator: " ") == text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        }
     }
     struct Group: Codable, Identifiable {
         let id, title: String
@@ -74,6 +85,10 @@ struct Bank: Identifiable, Codable {
 
     func annotated(_ question: Question) -> Question {
         questions.first { $0.id == question.id && $0.revision == question.revision } ?? question
+    }
+
+    func annotated(_ passage: Passage) -> Passage {
+        passages.first { $0.id == passage.id && $0.text == passage.text && $0.sentences != nil } ?? passage
     }
 
     var topics: [String] { Set(questions.map(\.topic)).sorted() }
